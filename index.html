@@ -1,0 +1,1948 @@
+File html prewhite 
+
+<!DOCTYPE html>
+
+<html lang="it">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Appunti Unificati di Fisioterapia — Per Distretto</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+/* ─── RESET & BASE ──────────────────────────────────────────────────────── */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body {
+  font-family: 'Inter', system-ui, sans-serif;
+  background: #f2f0eb; color: #17171e;
+  font-size: 14px; line-height: 1.6;
+}
+
+/* ─── SAVE BAR ──────────────────────────────────────────────────────────── */
+.save-bar {
+position: sticky; top: 0; z-index: 999;
+display: flex; align-items: center; justify-content: space-between;
+padding: 10px 24px; background: #12201a;
+border-bottom: 2px solid #2e6e46;
+box-shadow: 0 2px 16px rgba(0,0,0,.35);
+}
+.save-bar-info { font-size: 12px; color: rgba(255,255,255,.55); font-style: italic; }
+.save-bar-info strong { color: rgba(255,255,255,.88); font-style: normal; }
+.save-btn {
+display: flex; align-items: center; gap: 8px;
+padding: 7px 18px; border-radius: 8px;
+background: #2e7d4a; color: #fff;
+border: 1.5px solid #4aad6e;
+font-size: 13px; font-weight: 600; cursor: pointer;
+transition: background .14s, transform .1s;
+font-family: ‘Inter’, sans-serif;
+}
+.save-btn:hover   { background: #3a9d5c; transform: translateY(-1px); }
+.save-btn:active  { transform: translateY(0); }
+.save-count {
+background: rgba(255,255,255,.2); border-radius: 20px;
+padding: 1px 7px; font-size: 11px; display: none;
+}
+.save-count.vis { display: inline; }
+
+/* ─── COVER ─────────────────────────────────────────────────────────────── */
+.cover {
+background: #17171e; min-height: 100vh;
+display: flex; flex-direction: column;
+align-items: center; justify-content: center;
+text-align: center; padding: 80px 40px;
+position: relative; overflow: hidden;
+}
+.cover::before {
+content: ‘’; position: absolute; inset: 0;
+background:
+radial-gradient(ellipse 50% 45% at 12% 10%, #2a0f5a 0%, transparent 55%),
+radial-gradient(ellipse 45% 38% at 90% 85%, #0a2638 0%, transparent 55%),
+radial-gradient(ellipse 35% 30% at 55% 50%, #162a10 0%, transparent 50%),
+repeating-linear-gradient(-50deg, transparent, transparent 40px,
+rgba(255,255,255,.01) 40px, rgba(255,255,255,.01) 42px);
+}
+.cover-body { position: relative; z-index: 1; max-width: 880px; }
+.cover-eyebrow {
+font-size: 11px; font-weight: 500; letter-spacing: .28em;
+text-transform: uppercase; color: rgba(255,255,255,.36); margin-bottom: 28px;
+}
+.cover h1 {
+font-family: ‘Playfair Display’, serif;
+font-size: clamp(2.2rem, 5.5vw, 3.8rem); font-weight: 700;
+color: #fff; line-height: 1.1; margin-bottom: 16px;
+}
+.cover h1 em { font-style: italic; color: rgba(255,255,255,.42); }
+.cover-desc {
+font-size: 14px; color: rgba(255,255,255,.4);
+max-width: 600px; margin: 0 auto 48px; line-height: 1.7;
+}
+.cover-tags { display: flex; flex-wrap: wrap; justify-content: center; gap: 9px; }
+.cover-tag {
+padding: 5px 16px; border: 1px solid rgba(255,255,255,.15);
+border-radius: 100px; font-size: 11.5px;
+color: rgba(255,255,255,.52);
+}
+
+/* ─── CONTAINER ─────────────────────────────────────────────────────────── */
+.container { max-width: 1100px; margin: 0 auto; padding: 56px 28px 100px; }
+
+/* ─── INTRO CARDS ───────────────────────────────────────────────────────── */
+.intro-card {
+background: #fff; border-radius: 16px; overflow: hidden;
+box-shadow: 0 2px 24px rgba(0,0,0,.07); margin-bottom: 26px;
+}
+.intro-card-header {
+padding: 18px 28px; display: flex; align-items: center; gap: 12px;
+}
+.intro-card-header h2 {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.05rem; color: #fff; font-weight: 600;
+}
+.intro-card-header span { font-size: 20px; }
+.intro-card-body { padding: 20px 28px 24px; }
+
+/* Grading scale */
+.grading-grid { display: grid; grid-template-columns: 58px 140px 1fr; }
+.gc-row { display: contents; }
+.gc-row:not(:last-child) > div { border-bottom: 1px solid #e4e2db; }
+.gc-num { display: flex; align-items: center; justify-content: center;
+padding: 13px 8px; font-family: ‘Playfair Display’, serif;
+font-size: 1.6rem; font-weight: 700; }
+.gc-label { display: flex; align-items: center; padding: 13px 14px;
+font-weight: 600; font-size: 13px; }
+.gc-desc { display: flex; align-items: center; padding: 13px 18px;
+font-size: 13px; color: #606070; }
+.gc-0 .gc-num, .gc-0 .gc-label { background: #fff5f6; color: #b00020; }
+.gc-1 .gc-num, .gc-1 .gc-label { background: #fff8f2; color: #c05000; }
+.gc-2 .gc-num, .gc-2 .gc-label { background: #fffbee; color: #8b7000; }
+.gc-3 .gc-num, .gc-3 .gc-label { background: #f2fbf2; color: #2e6b2e; }
+.gc-4 .gc-num, .gc-4 .gc-label { background: #eef6fc; color: #165a8a; }
+.gc-5 .gc-num, .gc-5 .gc-label { background: #f4eefa; color: #3a1d6e; }
+
+/* Procedura 5 passi */
+.steps-list { display: grid; gap: 12px; margin-bottom: 20px; }
+.step-item { display: flex; gap: 14px; align-items: flex-start; }
+.step-n {
+width: 30px; height: 30px; background: #2c3e50; color: #fff;
+border-radius: 50%; display: flex; align-items: center; justify-content: center;
+font-family: ‘Playfair Display’, serif; font-weight: 700; font-size: 13px;
+flex-shrink: 0; margin-top: 2px;
+}
+.step-t { font-size: 13px; line-height: 1.58; padding-top: 4px; }
+.metodica-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 10px; margin-top: 14px; }
+.metodica-item {
+background: #f2f0eb; border-radius: 10px;
+padding: 13px 16px; border-top: 3px solid;
+}
+.metodica-item:nth-child(1) { border-color: #b00020; }
+.metodica-item:nth-child(2) { border-color: #2e6b2e; }
+.metodica-item:nth-child(3) { border-color: #3a1d6e; }
+.metodica-item h4 { font-size: 11.5px; font-weight: 600; margin-bottom: 3px; }
+.metodica-item p  { font-size: 11.5px; color: #606070; line-height: 1.45; }
+
+/* SFTR box */
+.sftr-box { background: #f2f0eb; border-radius: 11px; padding: 14px 18px; margin-top: 4px; }
+.sftr-box h4 { font-size: 11px; font-weight: 600; text-transform: uppercase;
+letter-spacing: .12em; color: #606070; margin-bottom: 10px; }
+.sftr-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); gap: 7px; }
+.sftr-item { font-size: 12.5px; }
+.sftr-item strong { font-weight: 700; }
+
+/* ─── TOC ────────────────────────────────────────────────────────────────── */
+.toc-card {
+background: #fff; border-radius: 16px; overflow: hidden;
+box-shadow: 0 2px 24px rgba(0,0,0,.07); margin-bottom: 52px;
+}
+.toc-header {
+background: #17171e; padding: 16px 28px;
+font-family: ‘Playfair Display’, serif; font-size: .98rem; color: #fff;
+}
+.toc-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(200px,1fr)); padding: 8px; }
+.toc-link {
+display: flex; align-items: center; gap: 11px;
+padding: 10px 14px; border-radius: 8px;
+text-decoration: none; color: #17171e;
+font-size: 12.5px; font-weight: 500; transition: background .13s;
+}
+.toc-link:hover { background: #f2f0eb; }
+.toc-dot { width: 10px; height: 10px; border-radius: 50%; flex-shrink: 0; }
+
+/* ─── DISTRICT ───────────────────────────────────────────────────────────── */
+.district {
+margin-bottom: 64px; border-radius: 18px;
+overflow: hidden; box-shadow: 0 6px 40px rgba(0,0,0,.1);
+}
+.district-header {
+padding: 26px 36px 20px; color: #fff;
+position: relative; overflow: hidden;
+}
+.district-header::before {
+content: ‘’; position: absolute; right: -30px; top: -30px;
+width: 180px; height: 180px; border-radius: 50%;
+background: rgba(255,255,255,.05);
+}
+.district-num {
+font-size: 10px; font-weight: 500; letter-spacing: .3em;
+text-transform: uppercase; opacity: .48; margin-bottom: 6px; position: relative;
+}
+.district-title {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.8rem; font-weight: 700; line-height: 1.1;
+margin-bottom: 7px; position: relative;
+}
+.district-sub {
+font-size: 12px; opacity: .55; font-style: italic;
+position: relative; font-family: ‘Playfair Display’, serif;
+}
+
+/* ─── TABS ───────────────────────────────────────────────────────────────── */
+.tabs-bar {
+display: flex; gap: 0;
+border-bottom: 1px solid rgba(255,255,255,.12);
+}
+.tab-btn {
+padding: 11px 22px; border: none; cursor: pointer;
+font-family: ‘Inter’, sans-serif; font-size: 12.5px; font-weight: 600;
+color: rgba(255,255,255,.55); background: transparent;
+border-bottom: 3px solid transparent;
+transition: color .14s, border-color .14s, background .14s;
+white-space: nowrap;
+}
+.tab-btn:hover { color: rgba(255,255,255,.85); background: rgba(255,255,255,.06); }
+.tab-btn.active {
+color: #fff;
+border-bottom: 3px solid rgba(255,255,255,.7);
+background: rgba(255,255,255,.08);
+}
+
+/* ─── TAB PANELS ─────────────────────────────────────────────────────────── */
+.tab-panel { display: none; background: #fff; }
+.tab-panel.active { display: block; }
+
+.panel-intro {
+padding: 13px 28px; font-size: 12.5px; line-height: 1.62;
+border-left: 4px solid; color: #444;
+display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+}
+.panel-badge {
+display: inline-block; padding: 3px 10px; border-radius: 20px;
+font-size: 11px; font-weight: 700; color: #fff;
+white-space: nowrap; flex-shrink: 0;
+}
+
+/* ─── SECTION BAR ────────────────────────────────────────────────────────── */
+.section-bar {
+padding: 8px 28px; font-size: 10px; font-weight: 700;
+text-transform: uppercase; letter-spacing: .2em; color: #fff;
+}
+
+/* ─── ROM STRIP ──────────────────────────────────────────────────────────── */
+.rom-strip {
+display: flex; flex-wrap: wrap; gap: 7px; padding: 10px 28px 12px;
+background: #f7f6f3; border-bottom: 1px solid #e4e2db;
+}
+.rom-strip-label { color: #888; font-size: 10.5px; font-weight: 500;
+display: flex; align-items: center; }
+.rom-strip-item {
+padding: 3px 11px; border-radius: 20px;
+background: #e8e6df; color: #444;
+font-size: 11px; font-weight: 600; font-family: ‘Playfair Display’, serif;
+white-space: nowrap;
+}
+
+/* ─── TABLES ─────────────────────────────────────────────────────────────── */
+.table-scroll { overflow-x: auto; }
+table {
+width: 100%; border-collapse: collapse;
+font-size: 12.5px; background: #fff; table-layout: fixed;
+}
+thead th {
+padding: 9px 12px; font-size: 10px; font-weight: 600;
+text-transform: uppercase; letter-spacing: .09em;
+text-align: left; color: #fff;
+}
+tbody tr { border-bottom: 1px solid #e4e2db; transition: background .1s; }
+tbody tr:last-child { border-bottom: none; }
+tbody tr:hover { background: #faf9f7; }
+tbody tr:nth-child(even) { background: #fdfdfc; }
+tbody tr:nth-child(even):hover { background: #f5f4f1; }
+td {
+padding: 11px 12px; vertical-align: top;
+line-height: 1.55; word-wrap: break-word; overflow-wrap: break-word;
+}
+td:first-child { font-weight: 600; font-size: 12px; }
+.sub {
+display: block; font-size: 11px; color: #808090;
+margin-top: 3px; line-height: 1.4; font-weight: 400;
+}
+.note-row td {
+font-size: 11.5px; font-style: italic; color: #606070;
+background: #f6f5f2 !important;
+border-top: 1px dashed #e4e2db;
+border-bottom: 2px solid #e4e2db;
+padding: 9px 14px;
+}
+.note-row td::before { content: ’💡 ’; font-style: normal; }
+.info-row td {
+font-size: 12px; font-style: italic; color: #606070;
+background: #f9f8f6; padding: 9px 14px;
+}
+
+/* Movement header row (articolare) */
+.mov-head td {
+padding: 9px 12px; font-weight: 700; font-size: 12px;
+border-bottom: 1px solid rgba(255,255,255,.12);
+word-wrap: break-word;
+}
+.mov-name { font-size: 12.5px; font-weight: 700; }
+.mov-sub { font-size: 11px; font-weight: 400; opacity: .72; margin-left: 6px; }
+.rom-chip {
+display: inline-block; padding: 2px 9px; border-radius: 20px;
+font-size: 11px; font-weight: 700; font-family: ‘Playfair Display’, serif;
+background: rgba(255,255,255,.18); color: #fff;
+white-space: nowrap; margin-left: 9px;
+}
+.mov-detail td {
+padding: 11px 12px; vertical-align: top;
+line-height: 1.55; border-bottom: 2px solid #e4e2db;
+}
+.mov-detail:last-child td { border-bottom: none; }
+.rom-badge {
+display: inline-block; padding: 2px 8px; border-radius: 20px;
+font-size: 11px; font-weight: 700; font-family: ‘Playfair Display’, serif;
+background: rgba(0,0,0,.07); color: #17171e;
+}
+.strong { font-weight: 600; }
+
+/* End-feel colours */
+.ef-f { color: #166b38; font-weight: 600; }
+.ef-r { color: #8b1a0a; font-weight: 600; }
+.ef-m { color: #145590; font-weight: 600; }
+.ef-s { color: #7a4a00; font-weight: 600; }
+
+/* ─── VIDEO DISTRICT ─────────────────────────────────────────────────────── */
+.video-district { background: #fff; }
+.video-district-header {
+display: flex; align-items: center; gap: 8px;
+padding: 10px 24px; color: rgba(255,255,255,.85);
+font-size: 11.5px; font-weight: 600;
+letter-spacing: .04em;
+}
+.video-district-header span { font-size: 16px; }
+
+.vid-zone {
+display: flex; align-items: stretch; min-height: 52px;
+position: relative;
+}
+.vid-side-bar { width: 4px; flex-shrink: 0; order: -1; }
+.vid-drop {
+flex: 1; display: flex; align-items: center; gap: 12px;
+padding: 10px 16px; cursor: pointer;
+border: 1.5px dashed transparent;
+transition: background .15s, border-color .15s;
+position: relative; background: #fafaf8;
+}
+.vid-drop:hover, .vid-drop.drag-over { background: #f4faf6; border-color: #6aaa86; }
+.vid-drop input[type=“file”] {
+position: absolute; inset: 0; opacity: 0; cursor: pointer; width: 100%; height: 100%;
+}
+.vid-icon {
+width: 36px; height: 36px; border-radius: 8px;
+display: flex; align-items: center; justify-content: center;
+font-size: 17px; flex-shrink: 0;
+}
+.vid-label { display: flex; flex-direction: column; gap: 2px; }
+.vid-label-main { font-size: 12px; font-weight: 600; }
+.vid-label-sub   { font-size: 10.5px; color: #808090; }
+
+.vid-progress {
+display: none; flex: 1; align-items: center; gap: 14px;
+padding: 12px 16px; background: #f4f8fc;
+}
+.vid-progress.active { display: flex; }
+.vid-progress-inner  { flex: 1; }
+.vid-progress-label  { font-size: 12px; font-weight: 600; color: #1a4a70; margin-bottom: 6px; }
+.vid-progress-bar-wrap {
+height: 5px; background: #c8dce8; border-radius: 10px; overflow: hidden;
+}
+.vid-progress-bar { height: 100%; border-radius: 10px; width: 0%; transition: width .3s ease; }
+.vid-progress-sub { font-size: 10.5px; color: #808090; margin-top: 4px; }
+
+.vid-loaded { display: none; flex: 1; padding: 10px 16px; gap: 14px; align-items: center; background: #f5faf7; }
+.vid-loaded.active { display: flex; }
+.vid-player-wrap {
+flex-shrink: 0; border-radius: 8px; overflow: hidden;
+border: 1px solid; background: #000;
+height: 78px; aspect-ratio: 16/9;
+}
+.vid-player-wrap video { width: 100%; height: 100%; display: block; object-fit: cover; }
+.vid-info { flex: 1; display: flex; flex-direction: column; gap: 4px; min-width: 0; }
+.vid-filename { font-size: 12px; font-weight: 600; color: #1a5a36;
+white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.vid-filesize  { font-size: 10.5px; color: #808090; }
+.vid-embedded-badge {
+display: inline-flex; align-items: center; gap: 4px;
+font-size: 10px; font-weight: 600; border-radius: 20px;
+padding: 1px 8px; width: fit-content; margin-top: 1px;
+}
+.vid-actions { display: flex; gap: 6px; align-items: center; flex-shrink: 0; }
+.vid-btn {
+padding: 5px 10px; border-radius: 6px; font-size: 11px; font-weight: 600;
+cursor: pointer; border: 1px solid;
+transition: background .12s; font-family: ‘Inter’, sans-serif;
+}
+.vid-btn-play { background: #eaf5f0; border-color: #9acab0; color: #1a5a36; }
+.vid-btn-play:hover { background: #c8e8d8; }
+.vid-btn-del  { background: #fff8f8; border-color: #e0c0c0; color: #8b3030; }
+.vid-btn-del:hover  { background: #ffe8e8; }
+
+.vid-confirm {
+display: none; position: absolute; inset: 0;
+background: rgba(255,248,246,.97); backdrop-filter: blur(2px);
+z-index: 10; border-left: 4px solid #cc3333;
+align-items: center; padding: 12px 18px; gap: 16px;
+}
+.vid-confirm.active { display: flex; }
+.vid-confirm-icon { font-size: 22px; flex-shrink: 0; }
+.vid-confirm-body { flex: 1; }
+.vid-confirm-title { font-size: 12.5px; font-weight: 700; color: #7a1a1a; margin-bottom: 3px; }
+.vid-confirm-sub   { font-size: 11px; color: #a05050; line-height: 1.45; }
+.vid-confirm-sub strong { font-weight: 700; color: #8b2020; }
+.vid-confirm-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.vid-btn-cancel {
+padding: 7px 14px; border-radius: 7px; font-size: 12px; font-weight: 600;
+background: #f0f0f0; border: 1.5px solid #c0c0c0; color: #404040;
+cursor: pointer; font-family: ‘Inter’, sans-serif; transition: background .12s;
+}
+.vid-btn-cancel:hover { background: #e0e0e0; }
+.vid-btn-confirm-del {
+padding: 7px 14px; border-radius: 7px; font-size: 12px; font-weight: 700;
+background: #cc2222; border: 1.5px solid #aa1111; color: #fff;
+cursor: pointer; font-family: ‘Inter’, sans-serif;
+transition: background .12s, transform .1s;
+}
+.vid-btn-confirm-del:hover { background: #ee2222; }
+
+/* ─── FOOTER ─────────────────────────────────────────────────────────────── */
+footer {
+text-align: center; font-size: 12px; color: #808090;
+padding: 32px; border-top: 1px solid #e4e2db;
+}
+
+@media (max-width: 700px) {
+.metodica-grid { grid-template-columns: 1fr; }
+.district-title { font-size: 1.5rem; }
+.tabs-bar { overflow-x: auto; }
+table { font-size: 11px; }
+td { padding: 8px 9px; }
+}
+@media print {
+body { font-size: 10px; background: #fff; }
+.save-bar, .vid-zone, .video-district { display: none; }
+.cover { min-height: auto; padding: 40px; -webkit-print-color-adjust: exact; }
+.district { box-shadow: none; border: 1px solid #ccc; page-break-inside: avoid; }
+.district-header, .tabs-bar, .section-bar, thead th, .mov-head td
+{ -webkit-print-color-adjust: exact; }
+.tab-panel { display: block !important; }
+.tab-btn { display: none; }
+}
+</style>
+
+</head>
+<body>
+
+<!-- SAVE BAR -->
+
+<div class="save-bar">
+  <span class="save-bar-info">
+    <strong>Appunti Unificati di Fisioterapia</strong> — i video aggiunti sono incorporati permanentemente. Scarica il file aggiornato dopo ogni modifica.
+  </span>
+  <button class="save-btn">
+    <svg width="15" height="15" viewBox="0 0 16 16" fill="currentColor"><path d="M2 2.5A1.5 1.5 0 013.5 1h7.086a1.5 1.5 0 011.06.44l1.915 1.914A1.5 1.5 0 0114 4.414V13.5A1.5 1.5 0 0112.5 15h-9A1.5 1.5 0 012 13.5v-11zM3.5 2a.5.5 0 00-.5.5v11a.5.5 0 00.5.5h9a.5.5 0 00.5-.5V4.414a.5.5 0 00-.147-.353L11.44 2.146A.5.5 0 0011.086 2H3.5zM5.5 10a2.5 2.5 0 115 0 2.5 2.5 0 01-5 0z"/></svg>
+    Scarica file aggiornato
+    <span class="save-count"></span>
+  </button>
+</div>
+
+<!-- COVER -->
+
+<div class="cover">
+  <div class="cover-body">
+    <p class="cover-eyebrow">Fisioterapia · Appunti Universitari</p>
+    <h1>Valutazione Fisioterapica<br><em>Organizzata per Distretto</em></h1>
+    <p class="cover-desc">Documento integrato: palpazione ossea, esame muscolare (Kendall 0–5) ed esame articolare (SFTR) per ciascuno degli 8 distretti anatomici. Con spazio per video dimostrativi incorporabili permanentemente. Docente: Prebianca Eugenio.</p>
+    <div class="cover-tags">
+      <span class="cover-tag">🦴 Palpazione Ossea</span>
+      <span class="cover-tag">💪 Esame Muscolare</span>
+      <span class="cover-tag">📐 Esame Articolare</span>
+      <span class="cover-tag">🎬 Video dimostrativi</span>
+      <span class="cover-tag">Capo &amp; Collo</span>
+      <span class="cover-tag">Tronco</span>
+      <span class="cover-tag">Spalla</span>
+      <span class="cover-tag">Gomito</span>
+      <span class="cover-tag">Polso &amp; Mano</span>
+      <span class="cover-tag">Anca</span>
+      <span class="cover-tag">Ginocchio</span>
+      <span class="cover-tag">Piede &amp; Caviglia</span>
+    </div>
+  </div>
+</div>
+
+<div class="container">
+
+<!-- GRADING CARD -->
+
+<div class="intro-card">
+  <div class="intro-card-header" style="background:#17171e">
+    <span>📊</span><h2>Scala di Valutazione della Forza Muscolare — Metodo Kendall (0–5)</h2>
+  </div>
+  <div class="grading-grid">
+    <div class="gc-row gc-0"><div class="gc-num">0</div><div class="gc-label">Zero</div><div class="gc-desc">Nessuna traccia di contrazione — né palpabile né osservabile.</div></div>
+    <div class="gc-row gc-1"><div class="gc-num">1</div><div class="gc-label">Traccia</div><div class="gc-desc">Contrazione palpabile o visibile, senza spostamento dei capi articolari. Gravità eliminata.</div></div>
+    <div class="gc-row gc-2"><div class="gc-num">2</div><div class="gc-label">Insufficiente</div><div class="gc-desc">ROM completo solo in piano orizzontale (gravità eliminata). Minimo spostamento articolare.</div></div>
+    <div class="gc-row gc-3"><div class="gc-num">3</div><div class="gc-label">Sufficiente</div><div class="gc-desc">ROM completo <strong>contro gravità</strong>, senza resistenza aggiuntiva.</div></div>
+    <div class="gc-row gc-4"><div class="gc-num">4</div><div class="gc-label">Buono</div><div class="gc-desc">ROM completo contro gravità e contro <strong>media resistenza</strong> manuale.</div></div>
+    <div class="gc-row gc-5"><div class="gc-num">5</div><div class="gc-label">Normale</div><div class="gc-desc">ROM completo contro gravità e contro <strong>massima resistenza</strong> manuale.</div></div>
+  </div>
+</div>
+
+<!-- PROCEDURA CARD -->
+
+<div class="intro-card">
+  <div class="intro-card-header" style="background:#2c3e50">
+    <span>🔬</span><h2>Procedura Standard di Valutazione Muscolare (5 passi)</h2>
+  </div>
+  <div class="intro-card-body">
+    <div class="steps-list">
+      <div class="step-item"><div class="step-n">1</div><div class="step-t"><strong>Spiegazione:</strong> illustrare il test, muovere passivamente l'arto se necessario per far comprendere il movimento richiesto.</div></div>
+      <div class="step-item"><div class="step-n">2</div><div class="step-t"><strong>Lato sano per primo:</strong> determinare il livello comparativo normale del paziente e avere un termine di paragone.</div></div>
+      <div class="step-item"><div class="step-n">3</div><div class="step-t"><strong>Posizionamento:</strong> mettere il paziente in modo da isolare il muscolo o gruppo muscolare in esame, eliminando i compensi posturali.</div></div>
+      <div class="step-item"><div class="step-n">4</div><div class="step-t"><strong>Stabilizzazione:</strong> fissare l'inserzione muscolare per offrire un punto fisso al quale tirare. Evitare sostituzioni e movimenti di compenso.</div></div>
+      <div class="step-item"><div class="step-n">5</div><div class="step-t"><strong>Valutazione preliminare:</strong> ROM attivo contro gravità. Se parziale → grado &lt;3. Se completo → aggiungere resistenza. Se non riesce contro gravità → test in piano orizzontale (gravità eliminata).</div></div>
+    </div>
+    <p style="font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.12em;color:#808090;margin-bottom:10px">Metodica convenzionale — 3 elementi</p>
+    <div class="metodica-grid">
+      <div class="metodica-item"><h4>Evidenza di contrazione</h4><p>Gradi 0–1: assente (0) o palpabile senza movimento articolare (1)</p></div>
+      <div class="metodica-item"><h4>Gravità come resistenza</h4><p>Gradi 2–3: ROM in piano orizzontale (2) o contro gravità (3)</p></div>
+      <div class="metodica-item"><h4>Resistenza manuale</h4><p>Gradi 4–5: contro media (4) o massima resistenza manuale (5)</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- SFTR CARD -->
+
+<div class="intro-card">
+  <div class="intro-card-header" style="background:#1a3d6e">
+    <span>📐</span><h2>Regole Fondamentali Goniometria — Metodo SFTR</h2>
+  </div>
+  <div class="intro-card-body">
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:9px;margin-bottom:16px">
+      <div style="display:flex;gap:10px;align-items:flex-start;background:#f2f0eb;border-radius:9px;padding:10px 12px"><div style="width:22px;height:22px;border-radius:50%;background:#2c3e50;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px">1</div><div style="font-size:12.5px;line-height:1.55"><strong>Segmenti contigui:</strong> considerare sempre i due segmenti articolari contigui.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;background:#f2f0eb;border-radius:9px;padding:10px 12px"><div style="width:22px;height:22px;border-radius:50%;background:#2c3e50;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px">2</div><div style="font-size:12.5px;line-height:1.55"><strong>Asse di rotazione:</strong> determinarlo per ogni movimento e posizionare il perno esattamente su di esso.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;background:#f2f0eb;border-radius:9px;padding:10px 12px"><div style="width:22px;height:22px;border-radius:50%;background:#2c3e50;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px">3</div><div style="font-size:12.5px;line-height:1.55"><strong>Linea assiale:</strong> individuare l'asse longitudinale di ogni segmento; su di esso posizionare ciascun braccio del goniometro.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;background:#f2f0eb;border-radius:9px;padding:10px 12px"><div style="width:22px;height:22px;border-radius:50%;background:#2c3e50;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px">4</div><div style="font-size:12.5px;line-height:1.55"><strong>Posizione 0:</strong> corrisponde alla posizione anatomica di riferimento. Da essa si misurano tutti i movimenti.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;background:#f2f0eb;border-radius:9px;padding:10px 12px"><div style="width:22px;height:22px;border-radius:50%;background:#2c3e50;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px">5</div><div style="font-size:12.5px;line-height:1.55"><strong>Ordine SFTR:</strong> Est., Abduzione e Rot. Esterna = per primi. Fless., Add. e Rot. Interna = per ultimi.</div></div>
+      <div style="display:flex;gap:10px;align-items:flex-start;background:#f2f0eb;border-radius:9px;padding:10px 12px"><div style="width:22px;height:22px;border-radius:50%;background:#2c3e50;color:#fff;display:flex;align-items:center;justify-content:center;font-size:10px;font-weight:700;flex-shrink:0;margin-top:1px">6</div><div style="font-size:12.5px;line-height:1.55"><strong>Limitazioni (valore negativo):</strong> se il segmento non raggiunge la posizione 0, annotare con valore negativo (es. –30° = mancano 30° alla posizione neutra).</div></div>
+    </div>
+    <div class="sftr-box">
+      <h4>Notazione SFTR — Piani di movimento</h4>
+      <div class="sftr-grid">
+        <div class="sftr-item"><strong>S</strong> = Piano Sagittale (Estensione – 0 – Flessione)</div>
+        <div class="sftr-item"><strong>F</strong> = Piano Frontale (Abd./Incl. Lat. – 0 – Add.)</div>
+        <div class="sftr-item"><strong>R</strong> = Piano Trasversale (Rot. Esterna – 0 – Rot. Interna)</div>
+        <div class="sftr-item"><strong>T</strong> = Piano Trasversale Orizzontale (Abd. oriz. – 0 – Add. oriz.)</div>
+        <div class="sftr-item"><strong>Misura in °:</strong> confrontabile tra soggetti diversi</div>
+        <div class="sftr-item"><strong>Misura in cm:</strong> rapportabile solo allo stesso soggetto nel tempo</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- TOC -->
+
+<div class="toc-card">
+  <div class="toc-header">Indice dei Distretti</div>
+  <div class="toc-grid">
+    <a class="toc-link" href="#collo"><span class="toc-dot" style="background:#3b1968"></span>01 · Capo &amp; Collo</a>
+    <a class="toc-link" href="#tronco"><span class="toc-dot" style="background:#791b0f"></span>02 · Tronco</a>
+    <a class="toc-link" href="#spalla"><span class="toc-dot" style="background:#1a4f30"></span>03 · Spalla &amp; Cingolo</a>
+    <a class="toc-link" href="#gomito"><span class="toc-dot" style="background:#583800"></span>04 · Gomito &amp; Avambraccio</a>
+    <a class="toc-link" href="#mano"><span class="toc-dot" style="background:#1a3d6e"></span>05 · Polso, Mano &amp; Dita</a>
+    <a class="toc-link" href="#anca"><span class="toc-dot" style="background:#3a3a08"></span>06 · Anca &amp; Bacino</a>
+    <a class="toc-link" href="#ginocchio"><span class="toc-dot" style="background:#0d3b56"></span>07 · Ginocchio</a>
+    <a class="toc-link" href="#piede"><span class="toc-dot" style="background:#4d2200"></span>08 · Piede &amp; Caviglia</a>
+  </div>
+</div>
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+
+<!-- DISTRICTS — generated content injected here -->
+
+<!-- ════════════════════════════════════════════════════════════════════════ -->
+
+<!-- ══════════════════ 01. CAPO &AMP; COLLO ══════════════════ -->
+
+<div class="district" id="collo">
+  <div class="district-header" style="background:#3b1968">
+    <p class="district-num">Distretto 01</p>
+    <h2 class="district-title">Capo &amp; Collo</h2>
+    <p class="district-sub">Rachide cervicale · Muscoli del collo · Goniometria cervicale</p>
+  </div>
+
+  <div class="tabs-bar" style="background:color-mix(in srgb,#3b1968 92%,#000)">
+    <button class="tab-btn active" data-dist="collo" data-tab="pal">🦴 Palpazione Ossea</button>
+    <button class="tab-btn" data-dist="collo" data-tab="musc">💪 Esame Muscolare</button>
+    <button class="tab-btn" data-dist="collo" data-tab="artic">📐 Esame Articolare</button>
+  </div>
+
+  <div class="tab-panel active" id="collo-pal">
+    <div class="panel-intro" style="background:#f0e9f8;border-color:#3b1968">
+      <span class="panel-badge" style="background:#3b1968">🦴 Palpazione Ossea</span>
+      Identificazione dei reperi ossei, tecnica palpatoria e note cliniche.
+    </div>
+    <div class="section-bar" style="background:color-mix(in srgb,#3b1968 80%,#000)">Processi Spinosi — Dalla Base verso l'Occipite</div><div class="table-scroll"><table class="tpal">
+  <colgroup><col style="width:21%"><col style="width:27%"><col style="width:52%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#3b1968 82%,#000)">
+    <th>Struttura</th><th>Punto di repere / Come trovarlo</th><th>Tecnica pratica &amp; note cliniche</th>
+  </tr></thead>
+  <tbody><tr><td>C7 / T1 <em>(vertebre prominenti)</em></td><td>Le due vertebre più sporgenti in regione cervico-toracica</td><td><strong>Attenzione:</strong> non sempre C7 è più prominente di T1 — in soggetti con antiversione T1 può risultare più sporgente. T1 è generalmente allineata al <strong>bordo superiore della spalla</strong>. Per distinguere C6/C7: portare il capo in estensione → il processo spinoso di C6 <em>scompare</em>, C7 rimane palpabile.</td></tr><tr><td>C6</td><td>Il processo sporge più di C5 ma meno di C7</td><td>Mettere l'indice sulla spinosa ritenuta C6 e far <strong>estendere il capo</strong>: se la spinosa rientra/scompare → è C6. In alcuni soggetti occorre accentuare l'estensione.</td></tr><tr><td>C3, C4, C5</td><td>Tra i due punti di repere C2 e C6</td><td>Con C2 e C6 identificati, i tre processi intermedi si ricercano per palpazione; hanno processi spinosi relativamente più piccoli. Si localizzano anche tramite i <strong>processi trasversi</strong>.</td></tr><tr><td>C2 <em>(processo spinoso)</em></td><td>Prima struttura palpabile dopo l'occipite</td><td>Con l'indice sul punto centrale dell'occipite, scendere: si percepisce un <strong>"buco"</strong> (arco posteriore C1, raramente palpabile) e poi la prima prominenza è C2.</td></tr><tr><td>Occipite: protuberanza occipitale e linea nucale superiore</td><td>Linea mediana, base del cranio</td><td>Seguire la linea nucale superiore lateralmente. Inserzione del trapezio (fibre superiori) e dello sternocleidomastoideo.</td></tr><tr class="note-row"><td colspan="3">Regola dei reperi multipli: identificare ogni vertebra con almeno 2–3 punti indipendenti (conta da C2, poi confermare con C6 in estensione).</td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#3b1968 80%,#000)">Processi Trasversi</div><div class="table-scroll"><table class="tpal">
+  <colgroup><col style="width:21%"><col style="width:27%"><col style="width:52%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#3b1968 82%,#000)">
+    <th>Struttura</th><th>Punto di repere / Come trovarlo</th><th>Tecnica pratica &amp; note cliniche</th>
+  </tr></thead>
+  <tbody><tr><td>Processo trasverso C1 (atlante)</td><td>Tra margine ant. del processo mastoideo e margine post. del ramo mandibolare</td><td>Localizzare il processo mastoideo e il margine posteriore della mandibola. Gli indici tra questi due reperi risalgono verso l'apice del triangolo → <strong>parte laterale dei processi dell'atlante</strong>. Palpazione dolorosa per la sensibilità della zona.</td></tr><tr><td>Processi trasversi C1–C3</td><td>Davanti al margine anteriore dello SCM</td><td>I margini laterali di C1, C2, C3 si reperiscono <strong>anteriormente allo sternocleidomastoideo</strong>, portando il muscolo leggermente all'indietro.</td></tr><tr><td>Processi trasversi C4–C7</td><td>Posteriormente allo SCM</td><td>Da C4 in giù si posta <strong>posteriormente</strong> allo SCM: spingere il muscolo in avanti e palpare nello spazio tra trapezio e SCM. Ciascun processo ha tubercoli anteriore e posteriore tra cui passa il nervo spinale.</td></tr></tbody>
+</table></div>
+  </div>
+
+  <div class="tab-panel" id="collo-musc">
+    <div class="panel-intro" style="background:#f0e9f8;border-color:#3b1968">
+      <span class="panel-badge" style="background:#3b1968">💪 Esame Muscolare</span>
+      Valutazione manuale della forza secondo il metodo Kendall (scala 0–5). Posizione, fissazione, test e resistenza.
+    </div>
+    <div class="section-bar" style="background:color-mix(in srgb,#3b1968 80%,#000)">Flessori Anteriori del Collo</div><div class="table-scroll"><table class="tmusc">
+  <colgroup><col style="width:19%"><col style="width:18%"><col style="width:13%"><col style="width:28%"><col style="width:22%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#3b1968 82%,#000)">
+    <th>Muscolo / Gruppo</th><th>Posizione Paz.</th><th>Fissazione</th><th>Test</th><th>Pressione / Resistenza</th>
+  </tr></thead>
+  <tbody><tr><td>Flessori anteriori<span class="sub">Lungo testa · Lungo collo · Retto ant. della testa</span></td><td>Supino, gomiti flessi, mani sopra la testa sul tavolo</td><td>Addominali. Se deboli: pressione verso il basso sul torace</td><td>Flessione cervicale con <strong>sollevamento della testa</strong> dal piano. Mento abbassato verso lo sterno</td><td>Contro la fronte in direzione posteriore.</td></tr><tr class="info-row"><td colspan="5">Errore frequente: se i flessori profondi sono deboli ma lo SCM è forte, il paziente solleva comunque la testa. Osservare la proiezione in avanti del mento come segnale di sostituzione.</td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#3b1968 80%,#000)">Flessori Anterolaterali ed Estensori Postero-Laterali</div><div class="table-scroll"><table class="tmusc">
+  <colgroup><col style="width:19%"><col style="width:18%"><col style="width:13%"><col style="width:28%"><col style="width:22%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#3b1968 82%,#000)">
+    <th>Muscolo / Gruppo</th><th>Posizione Paz.</th><th>Fissazione</th><th>Test</th><th>Pressione / Resistenza</th>
+  </tr></thead>
+  <tbody><tr><td>Flessori anterolaterali<span class="sub">SCM · Scaleni</span></td><td>Supino, braccia semipiegate, mani ai lati del capo sul tavolo</td><td>Se addominali deboli: pressione verso il basso sul torace</td><td>Flessione <strong>antero-laterale</strong> del collo</td><td>Contro la regione temporale in direzione <strong>posteriore obliqua</strong></td></tr><tr><td>Estensori postero-laterali<span class="sub">Splenio · Semispinale · Sacrospinale cervicale · Trapezio sup.</span></td><td>Prono, braccia semipiegate, mani sopra la testa sul tavolo</td><td>Non necessaria</td><td>Estensione postero-laterale con <strong>volto girato verso il lato in esame</strong></td><td>Contro il lato postero-laterale della testa in direzione antero-laterale</td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#3b1968 80%,#000)">Trapezio — Superiore, Medio, Inferiore</div><div class="table-scroll"><table class="tmusc">
+  <colgroup><col style="width:19%"><col style="width:18%"><col style="width:13%"><col style="width:28%"><col style="width:22%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#3b1968 82%,#000)">
+    <th>Muscolo / Gruppo</th><th>Posizione Paz.</th><th>Fissazione</th><th>Test</th><th>Pressione / Resistenza</th>
+  </tr></thead>
+  <tbody><tr><td>Trapezio superiore</td><td>Seduto</td><td>—</td><td>Elevazione acromiale + estensione postero-laterale del collo verso la spalla elevata. <strong>Faccia ruotata al lato opposto</strong>. Unico elevatore che ruota lateralmente la scapola</td><td>Contro la spalla (→ depressione) <strong>E</strong> contro la testa (→ flessione antero-laterale). Doppia pressione simultanea</td></tr><tr><td>Trapezio medio</td><td>Prono, braccio abdotto a 90°, palmo verso il basso</td><td>Deltoide post. + piccolo rotondo + infraspinato stabilizzano l'omero</td><td>Adduzione scapola con <strong>rotazione verso l'alto</strong>, senza elevazione del cingolo</td><td>Contro l'avambraccio verso il basso</td></tr><tr><td>Trapezio inferiore</td><td>Prono, braccio diagonale in direzione delle fibre inferiori</td><td>Estensori della spalla fissano l'omero. Mano esaminatore sotto la scapola controlaterale</td><td>Adduzione + <strong>depressione</strong> scapola con rotazione laterale dell'angolo inferiore</td><td>Contro l'avambraccio verso il basso</td></tr><tr class="note-row"><td colspan="5">Distinzione trapezio sup. vs altri elevatori: il trapezio sup. è l'unico che eleva l'estremo acromiale ruotando contemporaneamente la scapola lateralmente. Romboidi ed elevatore della scapola compiono solo un'elevazione lineare.</td></tr></tbody>
+</table></div>
+  </div>
+
+  <div class="tab-panel" id="collo-artic">
+    <div class="panel-intro" style="background:#f0e9f8;border-color:#3b1968">
+      <span class="panel-badge" style="background:#3b1968">📐 Esame Articolare</span>
+      Goniometria clinica, metodo SFTR. Perno, bracci del goniometro, end-feel e compensi.
+    </div>
+    <div class="rom-strip" style="background:color-mix(in srgb,#3b1968 90%,#000)"><span class="rom-strip-label">ROM →&nbsp;</span><span class="rom-strip-item">S 70°–0–60°</span><span class="rom-strip-item">F 40°–0–40°</span><span class="rom-strip-item">R 80°–0–80°</span></div><div class="table-scroll"><table class="tartic">
+  <colgroup><col style="width:20%"><col style="width:15%"><col style="width:22%"><col style="width:23%"><col style="width:20%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#3b1968 82%,#000)">
+    <th>Posizione Paziente</th><th>Perno</th><th>Bracci del Goniometro</th><th>End-Feel</th><th>Compensi &amp; Note</th>
+  </tr></thead>
+  <tbody><tr class="mov-head" style="background:color-mix(in srgb,#3b1968 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Estensione – Flessione</span><span class="mov-sub">Piano S</span><span class="rom-chip">S 70°–0–60°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Seduto, rachide dorso-lombare allo schienale. Alt. cm: distanza mento–manubrio sternale in massima flessione e in massima estensione</td><td>Proiezione di C7 (goniometro appoggiato sulla spalla). Alt.: tavoletta con goniometro sul piano sagittale</td><td><strong>Braccio fisso:</strong> sul vertice del capo in posizione 0. <strong>Braccio mobile:</strong> sul vertice del capo a movimento compiuto</td><td><span class="ef ef-f">Estensione FERMA</span>: muscoli anteriori, leg. long. anteriore, capsula ant. <span class="ef ef-r">RIGIDA</span>: contatto faccette e archi post.<br><span class="ef ef-f">Flessione FERMA</span>: muscoli e legamenti posteriori (membrana occipito-atl., leg. long. post., gialli, interspinoso, sovraspinoso, nucale)</td><td>Evitare estensione/flessione del rachide dorsale. Nella misura cm: evitare apertura della bocca.</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#3b1968 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Inclinazione Laterale Sn–Dx</span><span class="mov-sub">Piano F</span><span class="rom-chip">F 40°–0–40°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Seduto, rachide dorso-lombare allo schienale. Alt. cm: distanza processo mastoideo–acromion a movimento compiuto</td><td>Asse di rotazione a livello di <strong>C7</strong></td><td><strong>Braccio fisso:</strong> sul vertice del capo in posizione 0. <strong>Braccio mobile:</strong> sul vertice a movimento compiuto</td><td><span class="ef ef-f">FERMA</span>: legamento alare e capsule articolari delle zigoapofisi</td><td>Evitare: elevazione del cingolo scapolare omolaterale; rotazione o estensione cervicale come compenso.</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#3b1968 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Rotazione Sn–Dx</span><span class="mov-sub">Piano R</span><span class="rom-chip">R 80°–0–80°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Seduto; il paziente fissa il tronco aggrappandosi agli arti superiori allo schienale per impedire rotazioni del rachide. Alt.: tavoletta con incavo sul piano trasversale, mento appoggiato</td><td>Asse di rotazione a livello del <strong>vertice</strong> del capo</td><td><strong>Braccio fisso:</strong> sul naso con capo in posizione 0. <strong>Braccio mobile:</strong> sul naso a movimento compiuto</td><td><span class="ef ef-f">FERMA</span>: legamento alare (controlaterale). La rotazione cervicale è legata alla lateroflessione (coupling motion) nei segmenti medio-bassi</td><td>Evitare rotazione del tronco. Nella misura cm: evitare lateralizzazione mandibola, protrazione-elevazione scapolare. Nota: C1–C2 = ~50% del ROM totale di rotazione.</td>
+</tr><tr class="note-row"><td colspan="5">Valutazione differenziata C0–C2 / C2–C7: flessione passiva rachide inf. + estensione rachide sup. per isolare il segmento atlanto-assiale; viceversa per il tratto subassiale.</td></tr></tbody>
+</table></div>
+  </div>
+
+  <!-- VIDEO SLOT -->
+
+  <div class="video-district" style="border-top:3px solid #3b1968">
+    <div class="video-district-header" style="background:color-mix(in srgb,#3b1968 92%,#000)">
+      <span>🎬</span> Video dimostrativi — Capo &amp; Collo
+    </div>
+    <div class="vid-zone" id="vz-v01" style="--dk:#3b1968">
+      <div class="vid-side-bar" style="background:color-mix(in srgb,#3b1968 40%,white)"></div>
+      <div class="vid-drop">
+        <input type="file" accept="video/*" tabindex="-1">
+        <div class="vid-icon" style="background:color-mix(in srgb,#3b1968 15%,white)">🎬</div>
+        <div class="vid-label">
+          <span class="vid-label-main" style="color:#3b1968">Aggiungi video dimostrativo per questo distretto</span>
+          <span class="vid-label-sub">Trascina qui un file video o clicca · MP4, MOV, AVI, WebM · incorporato permanentemente nel file</span>
+        </div>
+      </div>
+      <div class="vid-progress">
+        <div class="vid-icon" style="background:#deeaf6">⏳</div>
+        <div class="vid-progress-inner">
+          <div class="vid-progress-label">Incorporamento in corso…</div>
+          <div class="vid-progress-bar-wrap"><div class="vid-progress-bar" style="background:#3b1968"></div></div>
+          <div class="vid-progress-sub"></div>
+        </div>
+      </div>
+      <div class="vid-loaded">
+        <div class="vid-player-wrap" style="border-color:color-mix(in srgb,#3b1968 40%,white)">
+          <video preload="metadata"></video>
+        </div>
+        <div class="vid-info">
+          <span class="vid-filename"></span>
+          <span class="vid-filesize"></span>
+          <span class="vid-embedded-badge" style="background:color-mix(in srgb,#3b1968 15%,white);color:#3b1968">✓ Incorporato nel file</span>
+        </div>
+        <div class="vid-actions">
+          <button class="vid-btn vid-btn-play" data-action="play" style="border-color:color-mix(in srgb,#3b1968 40%,white);color:#3b1968">▶ Riproduci</button>
+          <button class="vid-btn vid-btn-del" data-action="del">🗑 Elimina video</button>
+        </div>
+      </div>
+      <div class="vid-confirm">
+        <div class="vid-confirm-icon">⚠️</div>
+        <div class="vid-confirm-body">
+          <div class="vid-confirm-title">Eliminare definitivamente questo video?</div>
+          <div class="vid-confirm-sub">Il video <strong><span class="vid-confirm-name"></span></strong> verrà rimosso. Dopo aver eliminato, <strong>salva il file</strong> per rendere la modifica permanente.</div>
+        </div>
+        <div class="vid-confirm-actions">
+          <button class="vid-btn vid-btn-cancel" data-action="cancel-del">← Annulla</button>
+          <button class="vid-btn vid-btn-confirm-del" data-action="confirm-del">Sì, elimina definitivamente</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 02. TRONCO ══════════════════ -->
+
+<div class="district" id="tronco">
+  <div class="district-header" style="background:#791b0f">
+    <p class="district-num">Distretto 02</p>
+    <h2 class="district-title">Tronco</h2>
+    <p class="district-sub">Rachide toracico e lombare · Muscoli del tronco · Goniometria del tronco</p>
+  </div>
+
+  <div class="tabs-bar" style="background:color-mix(in srgb,#791b0f 92%,#000)">
+    <button class="tab-btn active" data-dist="tronco" data-tab="pal">🦴 Palpazione Ossea</button>
+    <button class="tab-btn" data-dist="tronco" data-tab="musc">💪 Esame Muscolare</button>
+    <button class="tab-btn" data-dist="tronco" data-tab="artic">📐 Esame Articolare</button>
+  </div>
+
+  <div class="tab-panel active" id="tronco-pal">
+    <div class="panel-intro" style="background:#fcecea;border-color:#791b0f">
+      <span class="panel-badge" style="background:#791b0f">🦴 Palpazione Ossea</span>
+      Identificazione dei reperi ossei, tecnica palpatoria e note cliniche.
+    </div>
+    <div class="section-bar" style="background:color-mix(in srgb,#791b0f 80%,#000)">Rachide Toracico — Livelli Chiave per Reperi Scapolari</div><div class="table-scroll"><table class="tpal">
+  <colgroup><col style="width:21%"><col style="width:27%"><col style="width:52%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#791b0f 82%,#000)">
+    <th>Struttura</th><th>Punto di repere / Come trovarlo</th><th>Tecnica pratica &amp; note cliniche</th>
+  </tr></thead>
+  <tbody><tr><td>T12</td><td>XII costa (costa fluttuante, più posteriore e piccola)</td><td>Trovare la cresta iliaca e risalire. Seguire la XII costa parzialmente e immaginarne il decorso verso il processo spinoso. Confermare contando i processi spinosi lombari da L5/S1 verso l'alto.</td></tr><tr><td>T7</td><td>Angolo inferiore della scapola</td><td>L'angolo inferiore della scapola (braccia lungo i fianchi) è approssimativamente a livello di T7. Attenzione alle varianti: confermare contando da T12.</td></tr><tr><td>T3</td><td>Spina della scapola (punto mediano tra i due angoli)</td><td>Seguire la spina della scapola verso la terminazione triangolare mediale. Il punto mediano tra i due vertici = approssimativamente T3.</td></tr><tr><td>T2</td><td>Angolo supero-mediale della scapola</td><td>T2 a livello dell'angolo supero-mediale della scapola. Confermare contando da T3 o T7.</td></tr><tr><td>T1 / C7</td><td>Vertebre prominenti, bordo superiore della spalla</td><td>T1 allineata al bordo superiore della spalla. Per distinguere: estensione del capo → C6 sparisce, C7 rimane, T1 immediatamente sottostante.</td></tr><tr class="note-row"><td colspan="3">Regola fondamentale: livelli alti (T1–T4) in posizione seduta; livelli bassi (T8–T12) in posizione prona. I reperi marcati in seduta NON sono validi in posizione prona.</td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#791b0f 80%,#000)">Rachide Toracico — Dislivello Processi Trasversi vs Spinose</div><div class="table-scroll"><table class="tpal">
+  <colgroup><col style="width:21%"><col style="width:27%"><col style="width:52%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#791b0f 82%,#000)">
+    <th>Struttura</th><th>Punto di repere / Come trovarlo</th><th>Tecnica pratica &amp; note cliniche</th>
+  </tr></thead>
+  <tbody><tr><td>T1–T4</td><td>Stesso livello</td><td>Il processo trasverso è allo stesso livello della spinosa corrispondente.</td></tr><tr><td>T4–T8</td><td>+1 livello</td><td>Il processo trasverso è circa un livello più alto rispetto alla spinosa corrispondente.</td></tr><tr><td>T8–T10</td><td>+1,5 livelli</td><td>Il processo trasverso è a metà strada tra due spinose, circa 1,5 livelli più alto.</td></tr><tr><td>T10–T12</td><td>+0,5 livelli</td><td>Il dislivello si riduce progressivamente verso il passaggio toraco-lombare.</td></tr><tr><td>Manubrio sternale e angolo di Louis</td><td>Giunzione manubrio-corpo sternale — sporgenza anteriore palpabile</td><td>Corrisponde al livello della II costa. Repere utile per contare le coste anteriormente.</td></tr><tr><td>Coste I–VII (vere)</td><td>Anteriormente in posizione supina</td><td>Valutare l'espandibilità bilateralmente durante la respirazione. Confrontare sistematicamente lato destro e sinistro, tratto superiore e inferiore.</td></tr><tr><td>Coste VIII–X (false)</td><td>In posizione seduta</td><td>Non hanno connessione diretta con lo sterno; si uniscono tramite cartilagine comune.</td></tr><tr><td>Coste XI–XII (fluttuanti)</td><td>Posteriormente, regione dorso-laterale bassa</td><td>Libere; non hanno connessione con lo sterno. La XII è la più difficile da palpare.</td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#791b0f 80%,#000)">Rachide Lombare & Sacro — Faccia Posteriore</div><div class="table-scroll"><table class="tpal">
+  <colgroup><col style="width:21%"><col style="width:27%"><col style="width:52%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#791b0f 82%,#000)">
+    <th>Struttura</th><th>Punto di repere / Come trovarlo</th><th>Tecnica pratica &amp; note cliniche</th>
+  </tr></thead>
+  <tbody><tr><td>Spazio L4–L5</td><td>Linea biileocristica (apice creste iliache)</td><td>Mettere le dita all'apice delle creste iliache con i pollici sulla linea mediana → i pollici identificano lo spazio intervertebrale L4–L5. Repere lombare di partenza più affidabile.</td></tr><tr><td>L4 e L5</td><td>Al di sopra e al di sotto dello spazio L4–L5</td><td>Dopo aver identificato lo spazio, L4 (superiore) e L5 (inferiore) sono direttamente palpabili.</td></tr><tr><td>L3, L2, L1</td><td>Risalendo cranialmente da L4</td><td>Contare ogni prominenza salendo. Nei soggetti obesi difficilmente identificabili; nei magri molto prominenti.</td></tr><tr><td>Spazio L5–S1</td><td><em>Buco</em> palpabile tra L5 e la spina del sacro</td><td>Partire dal sacro e scivolare cranialmente: si avverte un <strong>"buco"</strong>. Chiedere antiversione/retroversione del bacino per accentuarlo. Dislivello tra spinose adiacenti = possibile spondilolistesi.</td></tr><tr><td>S2 (processo spinoso)</td><td>All'altezza delle SIPS</td><td>Tracciare una linea trasversale tra le due SIPS → incrocia il sacro a livello di S2. Questo è anche il centro approssimativo delle articolazioni sacro-iliache.</td></tr><tr><td>Coccige</td><td>Estremità distale del sacro</td><td>Palpare la faccia posteriore. Non premere eccessivamente (rischio coccigodinia).</td></tr><tr class="note-row"><td colspan="3">Spondilolistesi: un dislivello palpabile tra un processo spinoso e l'adiacente (tipicamente L5 su S1) è segno di scivolamento anteriore. | Linea biileocristica = repere più affidabile per L4–L5.</td></tr></tbody>
+</table></div>
+  </div>
+
+  <div class="tab-panel" id="tronco-musc">
+    <div class="panel-intro" style="background:#fcecea;border-color:#791b0f">
+      <span class="panel-badge" style="background:#791b0f">💪 Esame Muscolare</span>
+      Valutazione manuale della forza secondo il metodo Kendall (scala 0–5). Posizione, fissazione, test e resistenza.
+    </div>
+    <div class="section-bar" style="background:color-mix(in srgb,#791b0f 80%,#000)">Estensori del Dorso e Quadrato dei Lombi</div><div class="table-scroll"><table class="tmusc">
+  <colgroup><col style="width:19%"><col style="width:18%"><col style="width:13%"><col style="width:28%"><col style="width:22%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#791b0f 82%,#000)">
+    <th>Muscolo / Gruppo</th><th>Posizione Paz.</th><th>Fissazione</th><th>Test</th><th>Pressione / Resistenza</th>
+  </tr></thead>
+  <tbody><tr><td>Estensori del dorso<span class="sub">Sacrospinali · Gran dorsale · Q. lombi · Trapezio</span></td><td>Prono. Braccia: dietro schiena (G3–4), dietro testa (G5)</td><td>Estensori dell'anca fissano il bacino. Esaminatore blocca le gambe</td><td>Estensione del tronco fino al <strong>limite di movimento</strong>. Posizione delle braccia = grado</td><td>G3: mani dietro schiena | G4: mani sul petto | G5: mani dietro testa</td></tr><tr><td>Quadrato dei lombi</td><td>Prono</td><td>Muscoli che mantengono il femore nell'acetabolo</td><td><strong>Elevazione laterale del bacino</strong>. Arto in lieve estensione e abduzione lungo la linea delle fibre</td><td>Trazione dell'arto opposta alla linea delle fibre</td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#791b0f 80%,#000)">Flessori Laterali del Tronco</div><div class="table-scroll"><table class="tmusc">
+  <colgroup><col style="width:19%"><col style="width:18%"><col style="width:13%"><col style="width:28%"><col style="width:22%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#791b0f 82%,#000)">
+    <th>Muscolo / Gruppo</th><th>Posizione Paz.</th><th>Fissazione</th><th>Test</th><th>Pressione / Resistenza</th>
+  </tr></thead>
+  <tbody><tr><td>Flessori laterali<span class="sub">Obliqui ext/int · Q. lombi · Gran dorsale · Retto add. ipsilaterale</span></td><td>Decubito laterale, corpo in linea retta. Braccio sup. lungo il fianco (pugno chiuso). Braccio inf. incrociato sul petto</td><td>Gambe tenute ferme dall'esaminatore</td><td>Elevazione laterale del tronco <strong>senza rotazioni</strong></td><td>Resistenza = <strong>peso del corpo</strong></td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#791b0f 80%,#000)">Flessori Obliqui del Tronco e Addominali</div><div class="table-scroll"><table class="tmusc">
+  <colgroup><col style="width:19%"><col style="width:18%"><col style="width:13%"><col style="width:28%"><col style="width:22%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#791b0f 82%,#000)">
+    <th>Muscolo / Gruppo</th><th>Posizione Paz.</th><th>Fissazione</th><th>Test</th><th>Pressione / Resistenza</th>
+  </tr></thead>
+  <tbody><tr><td>Flessori obliqui<span class="sub">Retto add. + Obliquo ext. di un lato + Obliquo int. controlaterale</span></td><td>Supino, mani incrociate dietro la testa</td><td>Gambe fissate dall'esaminatore</td><td>Flessione + rotazione del tronco. Il paziente <strong>conserva la posizione</strong></td><td>Peso corporeo</td></tr><tr><td>Addominali superiori<span class="sub">Retto dell'addome — porzione superiore</span></td><td>Supino, gambe distese</td><td>Non necessaria nella fase iniziale</td><td>Sollevare e flettere lentamente il tronco.<br><strong>Gradinazione:</strong> G1=solo capo · G2=capo+spalle · G3=braccia estese · G4=braccia sul petto · G5=mani dietro la testa</td><td>Peso di testa + busto + braccia</td></tr><tr><td>Addominali inferiori<span class="sub">Retto dell'addome — porzione inferiore</span></td><td>Supino, braccia incrociate sul petto, gambe distese</td><td>Controllare l'antiversione del bacino</td><td>Abbassare lentamente le gambe mantenendo la <strong>schiena appoggiata</strong> e il bacino stabilizzato</td><td>Peso delle gambe + braccio di leva crescente</td></tr><tr class="note-row"><td colspan="5">Gradinazione addominali superiori: G1=solo capo | G2=capo+spalle | G3=braccia estese | G4=braccia sul petto | G5=mani dietro la testa. Ogni variazione aumenta il braccio di leva e la richiesta muscolare.</td></tr></tbody>
+</table></div>
+  </div>
+
+  <div class="tab-panel" id="tronco-artic">
+    <div class="panel-intro" style="background:#fcecea;border-color:#791b0f">
+      <span class="panel-badge" style="background:#791b0f">📐 Esame Articolare</span>
+      Goniometria clinica, metodo SFTR. Perno, bracci del goniometro, end-feel e compensi.
+    </div>
+    <div class="rom-strip" style="background:color-mix(in srgb,#791b0f 90%,#000)"><span class="rom-strip-label">ROM →&nbsp;</span><span class="rom-strip-item">S 40°–0–70°</span><span class="rom-strip-item">F 40°–0–40°</span><span class="rom-strip-item">R 40°–0–40°</span></div><div class="table-scroll"><table class="tartic">
+  <colgroup><col style="width:20%"><col style="width:15%"><col style="width:22%"><col style="width:23%"><col style="width:20%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#791b0f 82%,#000)">
+    <th>Posizione Paziente</th><th>Perno</th><th>Bracci del Goniometro</th><th>End-Feel</th><th>Compensi &amp; Note</th>
+  </tr></thead>
+  <tbody><tr class="mov-head" style="background:color-mix(in srgb,#791b0f 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Estensione – Flessione</span><span class="mov-sub">Piano S</span><span class="rom-chip">S 40°–0–70°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Stazione eretta appoggiato a una parete; bacino fissato da terza persona. Alt. flessione cm: distanza manubrio–pavimento. Alt. estensione cm: distanza sterno–muro</td><td>A livello di <strong>S1</strong> proiettata sul piano sagittale</td><td><strong>Braccio fisso:</strong> verticale. <strong>Braccio mobile:</strong> asse tra proiezione di S1 e C7 a movimento compiuto</td><td><span class="ef ef-f">Est. FERMA</span>: muscoli ant. e leg. long. ant. <span class="ef ef-r">RIGIDA</span>: contatto processi spinosi e faccette.<br><span class="ef ef-f">Fless. FERMA</span>: muscoli e leg. posteriori (gialli, interspinoso, sovraspinoso, long. post.) <span class="ef ef-r">RIGIDA</span>: opposizione margini ant. corpi vertebrali e compressione dischi</td><td>Non lasciar flettere le anche. Test di Schober: misurare distanza S1–C7 in stazione eretta poi in max flessione; aumento medio 10 cm.</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#791b0f 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Inclinazione Laterale Sn–Dx</span><span class="mov-sub">Piano F</span><span class="rom-chip">F 40°–0–40°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Seduto (AAII abdotti, piedi agganciati alle gambe della sedia) o in piedi con AAII leggermente abdotti. Misura cm: distanza punta 3° dito–pavimento</td><td>A livello di <strong>S1</strong></td><td><strong>Braccio fisso:</strong> verticale puntato su C7. <strong>Braccio mobile:</strong> asse tra S1 e C7 a movimento compiuto</td><td><span class="ef ef-f">FERMA</span>: muscoli controlaterali, capsula controlaterale, legamenti gialli, fibre anulus. <span class="ef ef-r">RIGIDA</span>: contatto cresta iliaca–torace (casi estremi)</td><td>Evitare flessione/estensione del tronco. In stazione eretta: spostamento di carico, flessione anca ipsilaterale.</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#791b0f 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Rotazione Sn–Dx</span><span class="mov-sub">Piano R</span><span class="rom-chip">R 40°–0–40°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Seduto, AAII abdotti e piedi agganciati. Scapole addotte (tramite adduzione ed extrarotazione degli AASS)</td><td>A livello del <strong>vertice</strong></td><td><strong>Braccio fisso:</strong> linea bisacromiale in posizione 0. <strong>Braccio mobile:</strong> linea bisacromiale a movimento compiuto</td><td><span class="ef ef-f">FERMA</span>: tensione legamentosa e muscolare. <span class="ef ef-r">RIGIDA</span>: orientamento sagittale delle faccette lombari che blocca meccanicamente la rotazione</td><td>Evitare movimenti del cingolo scapolare. Il rachide lombare contribuisce solo marginalmente alla rotazione totale.</td>
+</tr></tbody>
+</table></div>
+  </div>
+
+  <!-- VIDEO SLOT -->
+
+  <div class="video-district" style="border-top:3px solid #791b0f">
+    <div class="video-district-header" style="background:color-mix(in srgb,#791b0f 92%,#000)">
+      <span>🎬</span> Video dimostrativi — Tronco
+    </div>
+    <div class="vid-zone" id="vz-v02" style="--dk:#791b0f">
+      <div class="vid-side-bar" style="background:color-mix(in srgb,#791b0f 40%,white)"></div>
+      <div class="vid-drop">
+        <input type="file" accept="video/*" tabindex="-1">
+        <div class="vid-icon" style="background:color-mix(in srgb,#791b0f 15%,white)">🎬</div>
+        <div class="vid-label">
+          <span class="vid-label-main" style="color:#791b0f">Aggiungi video dimostrativo per questo distretto</span>
+          <span class="vid-label-sub">Trascina qui un file video o clicca · MP4, MOV, AVI, WebM · incorporato permanentemente nel file</span>
+        </div>
+      </div>
+      <div class="vid-progress">
+        <div class="vid-icon" style="background:#deeaf6">⏳</div>
+        <div class="vid-progress-inner">
+          <div class="vid-progress-label">Incorporamento in corso…</div>
+          <div class="vid-progress-bar-wrap"><div class="vid-progress-bar" style="background:#791b0f"></div></div>
+          <div class="vid-progress-sub"></div>
+        </div>
+      </div>
+      <div class="vid-loaded">
+        <div class="vid-player-wrap" style="border-color:color-mix(in srgb,#791b0f 40%,white)">
+          <video preload="metadata"></video>
+        </div>
+        <div class="vid-info">
+          <span class="vid-filename"></span>
+          <span class="vid-filesize"></span>
+          <span class="vid-embedded-badge" style="background:color-mix(in srgb,#791b0f 15%,white);color:#791b0f">✓ Incorporato nel file</span>
+        </div>
+        <div class="vid-actions">
+          <button class="vid-btn vid-btn-play" data-action="play" style="border-color:color-mix(in srgb,#791b0f 40%,white);color:#791b0f">▶ Riproduci</button>
+          <button class="vid-btn vid-btn-del" data-action="del">🗑 Elimina video</button>
+        </div>
+      </div>
+      <div class="vid-confirm">
+        <div class="vid-confirm-icon">⚠️</div>
+        <div class="vid-confirm-body">
+          <div class="vid-confirm-title">Eliminare definitivamente questo video?</div>
+          <div class="vid-confirm-sub">Il video <strong><span class="vid-confirm-name"></span></strong> verrà rimosso. Dopo aver eliminato, <strong>salva il file</strong> per rendere la modifica permanente.</div>
+        </div>
+        <div class="vid-confirm-actions">
+          <button class="vid-btn vid-btn-cancel" data-action="cancel-del">← Annulla</button>
+          <button class="vid-btn vid-btn-confirm-del" data-action="confirm-del">Sì, elimina definitivamente</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 03. SPALLA &AMP; CINGOLO SCAPOLARE ══════════════════ -->
+
+<div class="district" id="spalla">
+  <div class="district-header" style="background:#1a4f30">
+    <p class="district-num">Distretto 03</p>
+    <h2 class="district-title">Spalla &amp; Cingolo Scapolare</h2>
+    <p class="district-sub">Cingolo scapolare · Muscoli della spalla · Goniometria della spalla</p>
+  </div>
+
+  <div class="tabs-bar" style="background:color-mix(in srgb,#1a4f30 92%,#000)">
+    <button class="tab-btn active" data-dist="spalla" data-tab="pal">🦴 Palpazione Ossea</button>
+    <button class="tab-btn" data-dist="spalla" data-tab="musc">💪 Esame Muscolare</button>
+    <button class="tab-btn" data-dist="spalla" data-tab="artic">📐 Esame Articolare</button>
+  </div>
+
+  <div class="tab-panel active" id="spalla-pal">
+    <div class="panel-intro" style="background:#e4f2eb;border-color:#1a4f30">
+      <span class="panel-badge" style="background:#1a4f30">🦴 Palpazione Ossea</span>
+      Identificazione dei reperi ossei, tecnica palpatoria e note cliniche.
+    </div>
+    <div class="section-bar" style="background:color-mix(in srgb,#1a4f30 80%,#000)">Cingolo Scapolare — Sequenza di Palpazione</div><div class="table-scroll"><table class="tpal">
+  <colgroup><col style="width:21%"><col style="width:27%"><col style="width:52%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#1a4f30 82%,#000)">
+    <th>Struttura</th><th>Punto di repere / Come trovarlo</th><th>Tecnica pratica &amp; note cliniche</th>
+  </tr></thead>
+  <tbody><tr><td>Fossa sovrasternale</td><td>Incisura giugulare dello sterno, linea mediana superiore</td><td>Punto di partenza per l'esame dell'articolazione sterno-clavicolare. Spostare le dita verso la linea mediana dalla regione clavicolare fino alla fossetta soprasternale.</td></tr><tr><td>Art. sterno-clavicolare</td><td>Immediatamente laterale alla fossetta sovrasternale</td><td>Palpare bilateralmente. La clavicola è leggermente più elevata rispetto al manubrio. Articolazione molto superficiale. Dolore = possibile sublussazione o artrite.</td></tr><tr><td>Clavicola</td><td>Dal terzo mediale convesso al terzo laterale concavo</td><td>Far scorrere le dita lungo la <strong>faccia anteriore</strong>. I muscoli si inseriscono solo su faccia inferiore e posteriore. I 2/3 mediali sono convessi, il terzo esterno è concavo. Ricercare interruzioni di continuità.</td></tr><tr><td>Processo coracoideo</td><td>Sotto il bordo della clavicola, nella parte più profonda della porzione concava</td><td>Premere in direzione <strong>laterale e posteriore</strong>. Solo la faccia mediale e l'apice sono palpabili. Dolente in borsite o tendiniti del capo breve del bicipite.</td></tr><tr><td>Art. acromion-clavicolare</td><td>Estremità laterale della clavicola</td><td>Articolazione <strong>sottocutanea</strong>. La clavicola ha bordo rotondeggiante e sporge leggermente rispetto all'acromion. Far flettere/estendere la spalla: l'art. si muove sotto le dita.</td></tr><tr><td>Acromion</td><td>Lateralmente all'art. acromion-clavicolare</td><td>Forma <strong>rettangolare</strong>. Palpare la faccia dorsale e la porzione anteriore. È il tetto dell'articolazione gleno-omerale.</td></tr><tr><td>Grande tuberosità dell'omero</td><td>Dal margine laterale dell'acromion, palpare lateralmente e distalmente</td><td>Giace subito inferiormente al margine laterale dell'acromion. Sede di inserzione dei tendini sopraspinato, sottospinato e piccolo rotondo (cuffia dei rotatori).</td></tr><tr><td>Solco bicipitale e piccola tuberosità</td><td>Anteriormente e medialmente alla grande tuberosità</td><td>Più palpabile con <strong>extrarotazione dell'arto</strong>. L'extrarotazione progressiva rivela: grande tuberosità → solco → piccola tuberosità. Nel solco scorre il tendine del capo lungo del bicipite.</td></tr><tr><td>Spina della scapola</td><td>Continuazione dell'acromion in senso mediale</td><td>Si assottiglia progressivamente. Giace a livello di <strong>T3</strong>. Da essa si dipartono le fibre del trapezio.</td></tr><tr><td>Bordo mediale della scapola</td><td>Partendo dall'angolo supero-mediale</td><td>Dista circa 5 cm dai processi spinosi. Palpare lungo tutta la lunghezza fino all'angolo inferiore (T7). Distacco prematuro = lesione del dentato anteriore (scapola alata).</td></tr><tr><td>Bordo laterale della scapola</td><td>Dall'angolo inferiore (T7) verso l'alto</td><td>Palpare fino al punto in cui scompare sotto gran dorsale, grande rotondo e piccolo rotondo.</td></tr><tr class="note-row"><td colspan="3">Sequenza rapida: Fossa sovrasternale → art. sterno-clavicolare → clavicola → processo coracoideo → art. acromion-clavicolare → acromion → grande tuberosità → solco bicipitale → spina scapola → bordo mediale → bordo laterale.</td></tr></tbody>
+</table></div>
+  </div>
+
+  <div class="tab-panel" id="spalla-musc">
+    <div class="panel-intro" style="background:#e4f2eb;border-color:#1a4f30">
+      <span class="panel-badge" style="background:#1a4f30">💪 Esame Muscolare</span>
+      Valutazione manuale della forza secondo il metodo Kendall (scala 0–5). Posizione, fissazione, test e resistenza.
+    </div>
+    <div class="section-bar" style="background:color-mix(in srgb,#1a4f30 80%,#000)">Deltoide e Sovraspinato</div><div class="table-scroll"><table class="tmusc">
+  <colgroup><col style="width:19%"><col style="width:18%"><col style="width:13%"><col style="width:28%"><col style="width:22%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#1a4f30 82%,#000)">
+    <th>Muscolo / Gruppo</th><th>Posizione Paz.</th><th>Fissazione</th><th>Test</th><th>Pressione / Resistenza</th>
+  </tr></thead>
+  <tbody><tr><td>Deltoide (porzione media)</td><td>Seduto</td><td>Se stab. scapolari deboli: fissare la scapola</td><td>Abduzione della spalla <strong>senza rotazione</strong></td><td>Superficie dorsale distale omero o avambraccio → adduzione</td></tr><tr><td>Deltoide anteriore</td><td>Seduto (o supino)</td><td>Scapola fissata se necessario. Contropressione <strong>posteriore</strong> sul cingolo</td><td>Abduzione con <strong>lieve flessione</strong>, omero lievemente extraruotato</td><td>Superficie antero-mediale del braccio → adduzione + lieve estensione</td></tr><tr><td>Deltoide posteriore</td><td>Seduto (o prono)</td><td>Scapola fissata se necessario. Contropressione <strong>anteriore</strong> sul cingolo</td><td>Abduzione con <strong>lieve estensione</strong>, omero lievemente intraruotato</td><td>Superficie postero-laterale del braccio sopra il gomito → adduzione + lieve flessione</td></tr><tr><td>Sovraspinato</td><td>Seduto/in piedi, braccio lungo il fianco. Testa inclinata <strong>verso lo stesso lato</strong>, faccia ruotata verso il <strong>lato opposto</strong></td><td>Non necessaria</td><td><strong>Inizio dell'abduzione</strong> (0–15°). Valutare l'attivazione palpatoriamente con le dita (non col pollice)</td><td>Avambraccio → direzione adduzione</td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#1a4f30 80%,#000)">Gran Pettorale, Piccolo Pettorale e Rotatori</div><div class="table-scroll"><table class="tmusc">
+  <colgroup><col style="width:19%"><col style="width:18%"><col style="width:13%"><col style="width:28%"><col style="width:22%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#1a4f30 82%,#000)">
+    <th>Muscolo / Gruppo</th><th>Posizione Paz.</th><th>Fissazione</th><th>Test</th><th>Pressione / Resistenza</th>
+  </tr></thead>
+  <tbody><tr><td>Gran pettorale sup.<span class="sub">Fasci clavicolari</span></td><td>Supino</td><td>Spalla opposta fissata al tavolo. Tricipite mantiene gomito esteso</td><td>Adduzione orizzontale verso l'<strong>estremità sternale della clavicola</strong></td><td>Avambraccio → abduzione orizzontale</td></tr><tr><td>Gran pettorale inf.<span class="sub">Fasci sternali</span></td><td>Supino</td><td>Mano sulla cresta iliaca controlaterale per bloccare il bacino</td><td>Adduzione obliqua verso la <strong>cresta iliaca controlaterale</strong></td><td>Avambraccio obliquamente → direzione laterale e rostrale</td></tr><tr><td>Piccolo pettorale</td><td>Supino, braccio lungo il fianco</td><td>Non necessaria</td><td><strong>Spinta in avanti della spalla</strong> con braccio lungo il fianco</td><td>Superficie anteriore della spalla → verso il basso (lettino)</td></tr><tr><td>Rotatori laterali<span class="sub">Infraspinato · Piccolo rotondo</span></td><td>Prono, braccio fuori dal lettino, gomito 90°</td><td>Omero stabilizzato per evitare abd/add</td><td>Rotazione laterale dell'omero (avambraccio come leva)</td><td>Avambraccio → rotazione mediale</td></tr><tr><td>Rotatori mediali<span class="sub">Gran dorsale · Gran pettorale · Sottoscapolare · Grande rotondo</span></td><td>Supino, braccio lungo il fianco, gomito 90°</td><td>Contropressione sulla faccia esterna dell'omero distale</td><td>Rotazione mediale dell'omero, gomito 90°</td><td>Avambraccio → rotazione laterale</td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#1a4f30 80%,#000)">Gran Dorsale, Grande Rotondo, Romboidi, Dentato Anteriore</div><div class="table-scroll"><table class="tmusc">
+  <colgroup><col style="width:19%"><col style="width:18%"><col style="width:13%"><col style="width:28%"><col style="width:22%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#1a4f30 82%,#000)">
+    <th>Muscolo / Gruppo</th><th>Posizione Paz.</th><th>Fissazione</th><th>Test</th><th>Pressione / Resistenza</th>
+  </tr></thead>
+  <tbody><tr><td>Gran dorsale</td><td>Prono</td><td>Contropressione lateralmente sulla pelvi</td><td>Adduzione del braccio con estensione in <strong>rotazione mediale</strong></td><td>Avambraccio → abduzione + lieve flessione</td></tr><tr><td>Grande rotondo</td><td>Prono</td><td>Di solito non necessaria (peso del tronco sufficiente)</td><td>Estensione + adduzione in <strong>rotazione mediale</strong>; mano sulla cresta iliaca posteriore</td><td>Contro il bacino sopra il gomito → abduzione + flessione</td></tr><tr><td>Romboidi<span class="sub">Grande e piccolo romboide</span></td><td>Prono</td><td>Non necessaria (adduttori della spalla)</td><td>Adduzione + elevazione scapola con <strong>rotazione mediale</strong> dell'angolo inferiore</td><td>Braccio → abduzione scapola + rot. lat. angolo inf. Spalla → depressione</td></tr><tr><td>Dentato anteriore</td><td>Seduto</td><td>Non necessaria</td><td>Stabilizzazione scapola in abduzione e rot. laterale con <strong>braccio flesso 120–130°</strong></td><td>Dorsale del braccio → estensione. Margine laterale scapola → rot. mediale angolo inf.</td></tr><tr><td>Coracobrachiale</td><td>Supino o seduto</td><td>Non necessaria (tronco stabile)</td><td>Flessione della spalla in <strong>rotazione laterale</strong>, gomito flesso, avambraccio supinato</td><td>—</td></tr></tbody>
+</table></div>
+  </div>
+
+  <div class="tab-panel" id="spalla-artic">
+    <div class="panel-intro" style="background:#e4f2eb;border-color:#1a4f30">
+      <span class="panel-badge" style="background:#1a4f30">📐 Esame Articolare</span>
+      Goniometria clinica, metodo SFTR. Perno, bracci del goniometro, end-feel e compensi.
+    </div>
+    <div class="rom-strip" style="background:color-mix(in srgb,#1a4f30 90%,#000)"><span class="rom-strip-label">ROM →&nbsp;</span><span class="rom-strip-item">Scapola elev: 6–7 cm</span><span class="rom-strip-item">Scapola abd: 10 cm</span><span class="rom-strip-item">Scapola R 50°–0–10°</span><span class="rom-strip-item">Spalla S 20°–0–60°</span><span class="rom-strip-item">Spalla F 80°–0–10°</span><span class="rom-strip-item">Spalla R 60°–0–110°</span><span class="rom-strip-item">Cingolo S 50°–0–170°</span><span class="rom-strip-item">Cingolo F 170°–0–75°</span><span class="rom-strip-item">T 45°–0–135°</span></div><div class="table-scroll"><table class="tartic">
+  <colgroup><col style="width:20%"><col style="width:15%"><col style="width:22%"><col style="width:23%"><col style="width:20%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#1a4f30 82%,#000)">
+    <th>Posizione Paziente</th><th>Perno</th><th>Bracci del Goniometro</th><th>End-Feel</th><th>Compensi &amp; Note</th>
+  </tr></thead>
+  <tbody><tr class="mov-head" style="background:color-mix(in srgb,#1a4f30 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Scapola — Elevazione–Depressione</span><span class="mov-sub">Misura in cm</span><span class="rom-chip">6–7 cm – 0 – 3 cm</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Prono o decubito laterale. La posizione 0 si rileva in <strong>stazione eretta</strong></td><td>Proiettare l'apice della scapola sulle apofisi spinose</td><td>Misurare in cm la distanza tra la proiezione dell'apice della scapola e la corrispondente apofisi spinosa. L'escursione = differenza rispetto alla posizione 0</td><td><span class="ef ef-f">FERMA</span>: tensioni muscolari e articolari. In depressione anche <span class="ef ef-r">RIGIDA</span>: contatto clavicola–I costa</td><td>I valori di riferimento dipendono dalla struttura corporea del paziente (non confrontabili tra soggetti diversi).</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#1a4f30 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Spalla Gleno-Omerale — Est.–Fless.</span><span class="mov-sub">Scapola fissata</span><span class="rom-chip">S 20°–0–60°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Prono (telino sotto spalla) o seduto. Scapola fissata. <strong>Eseguire l'estensione a gomito flesso</strong> per evitare influenza del bicipite brachiale</td><td>Testa dell'omero (~2,5 cm sotto il margine laterale dell'acromion)</td><td><strong>Braccio fisso:</strong> linea mediana del tronco. <strong>Braccio mobile:</strong> asse dell'omero (verso epicondilo mediale) a movimento compiuto</td><td><span class="ef ef-f">Est. FERMA</span>: capsula anteriore, leg. coraco-omerale, grande pettorale.<br><span class="ef ef-f">Fless. FERMA</span>: fasci posteriori della capsula</td><td>Fissare bene la scapola per escludere il contributo della scapolo-toracica.</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#1a4f30 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Spalla Gleno-Omerale — Abd.–Add.</span><span class="mov-sub">Scapola fissata</span><span class="rom-chip">F 80°–0–10°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Prono (telino sotto spalla). Abd.: omero in extrarotazione (ritarda conflitto). Add.: cingolo in lieve flessione (20°) per liberare il percorso</td><td>Testa dell'omero</td><td><strong>Braccio fisso:</strong> parallelo al margine vertebrale della scapola. <strong>Braccio mobile:</strong> asse dell'omero a movimento compiuto</td><td><span class="ef ef-r">Abd. RIGIDA</span>: contatto trochite–tetto acromion. <span class="ef ef-f">FERMA</span>: leg. gleno-omerale e muscoli scapolo-omerali.<br><span class="ef ef-f">Add. FERMA</span>: capsula superiore e laterale</td><td>Fissare la scapola. Evitare inclinazioni laterali del rachide.</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#1a4f30 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Spalla Gleno-Omerale — Rot. Est.–Int.</span><span class="mov-sub">Braccio in pos. 0, gomito 90°</span><span class="rom-chip">R 60°–0–110°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Seduto, scapola fissata, braccio in posizione 0, <strong>gomito flesso a 90°</strong>: l'avambraccio indica l'asse sagittale</td><td>Testa dell'omero (vertice acromiale)</td><td><strong>Braccio fisso:</strong> asse sagittale. <strong>Braccio mobile:</strong> asse dell'avambraccio a movimento compiuto. ⚠ La RI di 110° non è misurabile direttamente (interferenza del tronco)</td><td><span class="ef ef-f">RE FERMA</span>: leg. gleno-omerale, muscoli intrarotatori, capsula ant.<br><span class="ef ef-f">RI FERMA</span>: legamenti e muscoli extrarotatori</td><td>Evitare: utilizzo della scapolo-toracica; rotazioni del rachide; movimenti dell'avambraccio (est-supinazione per RE; fless-pronazione per RI).</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#1a4f30 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Cingolo Scapolare — Est.–Fless. totale</span><span class="mov-sub">Senza fissazione scapolare</span><span class="rom-chip">S 50°–0–170°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Supino per la flessione (AAII flessi per ridurre compensi del tronco); prono o supino sul bordo del letto per l'estensione</td><td>Testa dell'omero</td><td><strong>Braccio fisso:</strong> linea ascellare mediana. <strong>Braccio mobile:</strong> asse dell'omero a movimento compiuto</td><td>Stessi end-feel della gleno-omerale isolata, raggiunti a ROM maggiori per il contributo della scapola</td><td>Il ROM totale del cingolo include: gleno-omerale + scapolo-toracica + acromion-clavicolare + sterno-clavicolare. Ritmo scapolo-omerale: 2:1.</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#1a4f30 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Cingolo — Abd.–Add. Orizzontale</span><span class="mov-sub">Piano T</span><span class="rom-chip">T 45°–0–135°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Seduto o supino sul bordo del letto; braccio abdotto a 90°. Abd. orizz.: gomito flesso. Add. orizz.: gomito esteso. Mano verso il basso</td><td>Testa dell'omero</td><td><strong>Braccio fisso:</strong> asse dell'omero in posizione 0. <strong>Braccio mobile:</strong> asse dell'omero a movimento compiuto</td><td><span class="ef ef-s">Abd. orizz.: STIRAMENTO CAPSULARE</span>: fibre ant. della capsula. <span class="ef ef-f">FERMA</span>: pettorale e leg. gleno-omerale.<br><span class="ef ef-s">Add. orizz.: STIRAMENTO CAPSULARE</span>: fibre post. <span class="ef ef-m">MORBIDA</span>: opposizione parti molli ant.</td><td>In abd. orizz.: lasciare che il gomito si fletta (evita tensione bicipite). In add. orizz.: lasciare che il gomito si estenda (evita tensione tricipite).</td>
+</tr></tbody>
+</table></div>
+  </div>
+
+  <!-- VIDEO SLOT -->
+
+  <div class="video-district" style="border-top:3px solid #1a4f30">
+    <div class="video-district-header" style="background:color-mix(in srgb,#1a4f30 92%,#000)">
+      <span>🎬</span> Video dimostrativi — Spalla &amp; Cingolo Scapolare
+    </div>
+    <div class="vid-zone" id="vz-v03" style="--dk:#1a4f30">
+      <div class="vid-side-bar" style="background:color-mix(in srgb,#1a4f30 40%,white)"></div>
+      <div class="vid-drop">
+        <input type="file" accept="video/*" tabindex="-1">
+        <div class="vid-icon" style="background:color-mix(in srgb,#1a4f30 15%,white)">🎬</div>
+        <div class="vid-label">
+          <span class="vid-label-main" style="color:#1a4f30">Aggiungi video dimostrativo per questo distretto</span>
+          <span class="vid-label-sub">Trascina qui un file video o clicca · MP4, MOV, AVI, WebM · incorporato permanentemente nel file</span>
+        </div>
+      </div>
+      <div class="vid-progress">
+        <div class="vid-icon" style="background:#deeaf6">⏳</div>
+        <div class="vid-progress-inner">
+          <div class="vid-progress-label">Incorporamento in corso…</div>
+          <div class="vid-progress-bar-wrap"><div class="vid-progress-bar" style="background:#1a4f30"></div></div>
+          <div class="vid-progress-sub"></div>
+        </div>
+      </div>
+      <div class="vid-loaded">
+        <div class="vid-player-wrap" style="border-color:color-mix(in srgb,#1a4f30 40%,white)">
+          <video preload="metadata"></video>
+        </div>
+        <div class="vid-info">
+          <span class="vid-filename"></span>
+          <span class="vid-filesize"></span>
+          <span class="vid-embedded-badge" style="background:color-mix(in srgb,#1a4f30 15%,white);color:#1a4f30">✓ Incorporato nel file</span>
+        </div>
+        <div class="vid-actions">
+          <button class="vid-btn vid-btn-play" data-action="play" style="border-color:color-mix(in srgb,#1a4f30 40%,white);color:#1a4f30">▶ Riproduci</button>
+          <button class="vid-btn vid-btn-del" data-action="del">🗑 Elimina video</button>
+        </div>
+      </div>
+      <div class="vid-confirm">
+        <div class="vid-confirm-icon">⚠️</div>
+        <div class="vid-confirm-body">
+          <div class="vid-confirm-title">Eliminare definitivamente questo video?</div>
+          <div class="vid-confirm-sub">Il video <strong><span class="vid-confirm-name"></span></strong> verrà rimosso. Dopo aver eliminato, <strong>salva il file</strong> per rendere la modifica permanente.</div>
+        </div>
+        <div class="vid-confirm-actions">
+          <button class="vid-btn vid-btn-cancel" data-action="cancel-del">← Annulla</button>
+          <button class="vid-btn vid-btn-confirm-del" data-action="confirm-del">Sì, elimina definitivamente</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 04. GOMITO &AMP; AVAMBRACCIO ══════════════════ -->
+
+<div class="district" id="gomito">
+  <div class="district-header" style="background:#583800">
+    <p class="district-num">Distretto 04</p>
+    <h2 class="district-title">Gomito &amp; Avambraccio</h2>
+    <p class="district-sub">Palpazione gomito · Muscoli del gomito · Goniometria del gomito</p>
+  </div>
+
+  <div class="tabs-bar" style="background:color-mix(in srgb,#583800 92%,#000)">
+    <button class="tab-btn active" data-dist="gomito" data-tab="pal">🦴 Palpazione Ossea</button>
+    <button class="tab-btn" data-dist="gomito" data-tab="musc">💪 Esame Muscolare</button>
+    <button class="tab-btn" data-dist="gomito" data-tab="artic">📐 Esame Articolare</button>
+  </div>
+
+  <div class="tab-panel active" id="gomito-pal">
+    <div class="panel-intro" style="background:#f8f0e0;border-color:#583800">
+      <span class="panel-badge" style="background:#583800">🦴 Palpazione Ossea</span>
+      Identificazione dei reperi ossei, tecnica palpatoria e note cliniche.
+    </div>
+    <div class="section-bar" style="background:color-mix(in srgb,#583800 80%,#000)">Faccia Posteriore & Mediale</div><div class="table-scroll"><table class="tpal">
+  <colgroup><col style="width:21%"><col style="width:27%"><col style="width:52%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#583800 82%,#000)">
+    <th>Struttura</th><th>Punto di repere / Come trovarlo</th><th>Tecnica pratica &amp; note cliniche</th>
+  </tr></thead>
+  <tbody><tr><td>Epicondilo mediale (epitroclea)</td><td>Lato mediale dell'estremità distale dell'omero</td><td>Con gomito flesso e avambraccio supinato, spostarsi <strong>medialmente al processo olecranico</strong>. Ampio, sottocutaneo, contorni ben sporgenti. Sede di epicondilite mediale ("gomito del golfista"). Posteriormente vi decorre il nervo ulnare.</td></tr><tr><td>Linea sovracondiloidea mediale</td><td>Dall'epitroclea, spostarsi in alto in linea retta</td><td>Corto spigolo osseo coperto dalla spessa inserzione dei flessori del gomito. Attenzione a salienze anomale (processo sopracondiloideo che può comprimere il nervo mediano).</td></tr><tr><td>Olecrano</td><td>Estremità prossimale dell'ulna, faccia posteriore</td><td>La <strong>flessione del gomito</strong> fa sollevare l'olecrano dalla fossa rendendone possibile la palpazione. Ha forma conica. Coperto dalla borsa olecranaica. Sede di bursite da appoggio.</td></tr><tr><td>Fossa olecranica</td><td>Faccia posteriore dell'estremità distale dell'omero</td><td>Una <strong>parziale estensione</strong> rilascia il tricipite rendendo la fossa palpabile. Se gomito troppo esteso, l'olecrano riempie la fossa.</td></tr><tr><td>Bordo ulnare posteriore</td><td>Dall'olecrano, palpare posteriormente verso il polso</td><td>Sottocutaneo, decorre in linea retta verso il processo stiloideo ulnare. Sempre palpabile lungo tutto il suo decorso.</td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#583800 80%,#000)">Faccia Laterale & Triangolo Epicondilare</div><div class="table-scroll"><table class="tpal">
+  <colgroup><col style="width:21%"><col style="width:27%"><col style="width:52%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#583800 82%,#000)">
+    <th>Struttura</th><th>Punto di repere / Come trovarlo</th><th>Tecnica pratica &amp; note cliniche</th>
+  </tr></thead>
+  <tbody><tr><td>Epicondilo laterale</td><td>Lateralmente al processo olecranico</td><td>Ben prominente ma più piccolo e meno definito dell'epitroclea. Sede dell'epicondilite laterale ("gomito del tennista"). Dolore alla pressione e alla resistenza in estensione del polso.</td></tr><tr><td>Linea sovracondiloidea laterale</td><td>Dall'epicondilo laterale verso l'alto</td><td>Più definita e lunga di quella mediale; si estende quasi fino alla tuberosità deltoidea.</td></tr><tr><td>Capitello radiale</td><td>~2,5 cm distalmente all'epicondilo laterale</td><td>Si trova in una <strong>depressione ben visibile</strong>. Far ruotare lentamente l'avambraccio in supinazione/pronazione: il capitello ruota sotto il dito. Circa 3/4 del capitello sono palpabili. Dolore = sinovite o osteoartrite.</td></tr><tr><td colspan="3" style="background:color-mix(in srgb,#583800 12%,white);color:#583800;font-size:12.5px;padding:12px 16px"><strong>🔺 Triangolo Isoscele Epicondilare:</strong> A gomito flesso a 90° — pollice sull'epicondilo laterale, indice sull'olecrano, medio sull'epitroclea → formano un <strong>triangolo isoscele</strong>. In estensione completa le tre strutture sono allineate su una retta. Uno spostamento apprezzabile = alterazione anatomica (frattura, lussazione).</td></tr><tr class="note-row"><td colspan="3">Sequenza: Epicondilo mediale → linea sovracon. mediale → olecrano → fossa olecranica → bordo ulnare → epicondilo laterale → linea sovracon. laterale → capitello radiale.</td></tr></tbody>
+</table></div>
+  </div>
+
+  <div class="tab-panel" id="gomito-musc">
+    <div class="panel-intro" style="background:#f8f0e0;border-color:#583800">
+      <span class="panel-badge" style="background:#583800">💪 Esame Muscolare</span>
+      Valutazione manuale della forza secondo il metodo Kendall (scala 0–5). Posizione, fissazione, test e resistenza.
+    </div>
+    <div class="section-bar" style="background:color-mix(in srgb,#583800 80%,#000)">Flessori ed Estensori del Gomito</div><div class="table-scroll"><table class="tmusc">
+  <colgroup><col style="width:19%"><col style="width:18%"><col style="width:13%"><col style="width:28%"><col style="width:22%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#583800 82%,#000)">
+    <th>Muscolo / Gruppo</th><th>Posizione Paz.</th><th>Fissazione</th><th>Test</th><th>Pressione / Resistenza</th>
+  </tr></thead>
+  <tbody><tr><td>Bicipite brachiale + Brachiale</td><td>Supino o seduto</td><td>Mano sotto il gomito per proteggerlo dal tavolo</td><td>Flessione del gomito a <strong>~90°</strong>, avambraccio in <strong>supinazione</strong></td><td>Parte distale dell'avambraccio → estensione</td></tr><tr><td>Tricipite + Anconeo (da prono)</td><td>Prono, spalla abdotta 90°, rotazione neutra. Braccio sostenuto dal tavolo</td><td>Mano sotto il braccio vicino al gomito</td><td>Estensione del gomito</td><td>Avambraccio → flessione</td></tr><tr><td>Tricipite + Anconeo (da supino)</td><td>Supino, spalla flessa 90°, braccio perpendicolare al tavolo</td><td>—</td><td>Estensione del gomito</td><td>Avambraccio → flessione</td></tr><tr><td>Brachioradiale<span class="sub">Test differenziale</span></td><td>Seduto o supino, gomito contro il fianco</td><td>—</td><td>Flessione del gomito, avambraccio in <strong>posizione neutra</strong> (tra pron. e supinaz.)</td><td>Parte distale dell'avambraccio → estensione</td></tr><tr class="note-row"><td colspan="5">Flessori — test differenziali: Bicipite = supinazione | Brachiale = pronazione (l'avambraccio pronato accorcia il bicipite) | Brachioradiale = posizione neutra.</td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#583800 80%,#000)">Pronatori e Supinatori dell'Avambraccio</div><div class="table-scroll"><table class="tmusc">
+  <colgroup><col style="width:19%"><col style="width:18%"><col style="width:13%"><col style="width:28%"><col style="width:22%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#583800 82%,#000)">
+    <th>Muscolo / Gruppo</th><th>Posizione Paz.</th><th>Fissazione</th><th>Test</th><th>Pressione / Resistenza</th>
+  </tr></thead>
+  <tbody><tr><td>Pronatore rotondo</td><td>Supino o seduto</td><td>Gomito contro il fianco (evitare abduzione spalla)</td><td>Pronazione, gomito <strong>parzialmente flesso</strong></td><td>Parte inferiore avambraccio sopra il polso → supinazione</td></tr><tr><td>Pronatore quadrato<span class="sub">Test diff. — isola il quadrato</span></td><td>Supino o seduto</td><td>Gomito contro il fianco</td><td>Pronazione, gomito <strong>completamente flesso</strong> (accorcia il rotondo)</td><td>Parte inferiore avambraccio sopra il polso → supinazione</td></tr><tr><td>Supinatore + Bicipite<span class="sub">Test di gruppo</span></td><td>Supino</td><td>Gomito contro il fianco</td><td>Supinazione, gomito a <strong>~90°</strong></td><td>Estremità distale avambraccio → pronazione</td></tr><tr><td>Supinatore isolato<span class="sub">Test differenziale</span></td><td>Supino, spalla in flessione, <strong>gomito completamente flesso</strong> (accorcia il bicipite)</td><td>Esaminatore stabilizza spalla e gomito</td><td>Supinazione dell'avambraccio</td><td>Estremità distale avambraccio → pronazione</td></tr><tr class="note-row"><td colspan="5">Pronatore rotondo vs quadrato: gomito parz. flesso = isola il rotondo; gomito completamente flesso = accorcia il rotondo e isola il quadrato. | Supinatore vs Bicipite: gomito completamente flesso = accorcia il bicipite e isola il supinatore.</td></tr></tbody>
+</table></div>
+  </div>
+
+  <div class="tab-panel" id="gomito-artic">
+    <div class="panel-intro" style="background:#f8f0e0;border-color:#583800">
+      <span class="panel-badge" style="background:#583800">📐 Esame Articolare</span>
+      Goniometria clinica, metodo SFTR. Perno, bracci del goniometro, end-feel e compensi.
+    </div>
+    <div class="rom-strip" style="background:color-mix(in srgb,#583800 90%,#000)"><span class="rom-strip-label">ROM →&nbsp;</span><span class="rom-strip-item">S 5°–0–150°</span><span class="rom-strip-item">R 90°–0–85°</span></div><div class="table-scroll"><table class="tartic">
+  <colgroup><col style="width:20%"><col style="width:15%"><col style="width:22%"><col style="width:23%"><col style="width:20%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#583800 82%,#000)">
+    <th>Posizione Paziente</th><th>Perno</th><th>Bracci del Goniometro</th><th>End-Feel</th><th>Compensi &amp; Note</th>
+  </tr></thead>
+  <tbody><tr class="mov-head" style="background:color-mix(in srgb,#583800 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Estensione – Flessione</span><span class="mov-sub">Piano S</span><span class="rom-chip">S 5°–0–150°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Supino</td><td>Epicondilo <strong>laterale</strong> dell'omero</td><td><strong>Braccio fisso:</strong> asse long. dell'omero. <strong>Braccio mobile:</strong> asse long. dell'avambraccio <strong>supinato</strong> a movimento compiuto. ⚠ Lettura angolo supplementare</td><td><span class="ef ef-r">Est. RIGIDA</span>: contatto olecrano–fossa olecranica. <span class="ef ef-f">FERMA</span>: muscoli flessori e capsula anteriore.<br><span class="ef ef-m">Fless. MORBIDA</span>: contatto masse muscolari. Se flessione >145°: <span class="ef ef-r">RIGIDA</span>: contatto testa radiale–fossetta sovracond. <span class="ef ef-f">FERMA</span>: capsula posteriore</td><td>Nella flessione: evitare la pronazione dell'avambraccio (sopravvalutazione gradi). Le limitazioni in estensione si indicano con valore negativo (es. –30° = mancano 30° alla posizione 0).</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#583800 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Supinazione – Pronazione</span><span class="mov-sub">Piano R — tecnica con matita</span><span class="rom-chip">R 90°–0–85°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Seduto, braccio in pos. 0, <strong>gomito flesso a 90°</strong>, avambraccio in posizione intermedia. Fare impugnare una matita. Alt. (se impossibile): supino, polso flesso</td><td>Asse long. avambraccio (faccia ant. pugno tra 3° e 4° metacarpale). Alt.: centro del polso (metà asse tra processi stiloidei)</td><td>Posizione principale — <strong>Braccio fisso:</strong> verticale o asse long. omero. <strong>Braccio mobile:</strong> puntato sulla matita a movimento compiuto</td><td><span class="ef ef-f">Supinaz. FERMA</span>: tensioni muscolo-legamentose.<br><span class="ef ef-f">Pronaz. FERMA</span>: tensioni muscolo-legamentose. <span class="ef ef-r">RIGIDA</span>: contatto radio–ulna</td><td>Evitare: modifiche dell'impugnatura della matita; movimenti della spalla (RE+add per supinaz.; RI+abd per pronaz.); movimenti del polso.</td>
+</tr></tbody>
+</table></div>
+  </div>
+
+  <!-- VIDEO SLOT -->
+
+  <div class="video-district" style="border-top:3px solid #583800">
+    <div class="video-district-header" style="background:color-mix(in srgb,#583800 92%,#000)">
+      <span>🎬</span> Video dimostrativi — Gomito &amp; Avambraccio
+    </div>
+    <div class="vid-zone" id="vz-v04" style="--dk:#583800">
+      <div class="vid-side-bar" style="background:color-mix(in srgb,#583800 40%,white)"></div>
+      <div class="vid-drop">
+        <input type="file" accept="video/*" tabindex="-1">
+        <div class="vid-icon" style="background:color-mix(in srgb,#583800 15%,white)">🎬</div>
+        <div class="vid-label">
+          <span class="vid-label-main" style="color:#583800">Aggiungi video dimostrativo per questo distretto</span>
+          <span class="vid-label-sub">Trascina qui un file video o clicca · MP4, MOV, AVI, WebM · incorporato permanentemente nel file</span>
+        </div>
+      </div>
+      <div class="vid-progress">
+        <div class="vid-icon" style="background:#deeaf6">⏳</div>
+        <div class="vid-progress-inner">
+          <div class="vid-progress-label">Incorporamento in corso…</div>
+          <div class="vid-progress-bar-wrap"><div class="vid-progress-bar" style="background:#583800"></div></div>
+          <div class="vid-progress-sub"></div>
+        </div>
+      </div>
+      <div class="vid-loaded">
+        <div class="vid-player-wrap" style="border-color:color-mix(in srgb,#583800 40%,white)">
+          <video preload="metadata"></video>
+        </div>
+        <div class="vid-info">
+          <span class="vid-filename"></span>
+          <span class="vid-filesize"></span>
+          <span class="vid-embedded-badge" style="background:color-mix(in srgb,#583800 15%,white);color:#583800">✓ Incorporato nel file</span>
+        </div>
+        <div class="vid-actions">
+          <button class="vid-btn vid-btn-play" data-action="play" style="border-color:color-mix(in srgb,#583800 40%,white);color:#583800">▶ Riproduci</button>
+          <button class="vid-btn vid-btn-del" data-action="del">🗑 Elimina video</button>
+        </div>
+      </div>
+      <div class="vid-confirm">
+        <div class="vid-confirm-icon">⚠️</div>
+        <div class="vid-confirm-body">
+          <div class="vid-confirm-title">Eliminare definitivamente questo video?</div>
+          <div class="vid-confirm-sub">Il video <strong><span class="vid-confirm-name"></span></strong> verrà rimosso. Dopo aver eliminato, <strong>salva il file</strong> per rendere la modifica permanente.</div>
+        </div>
+        <div class="vid-confirm-actions">
+          <button class="vid-btn vid-btn-cancel" data-action="cancel-del">← Annulla</button>
+          <button class="vid-btn vid-btn-confirm-del" data-action="confirm-del">Sì, elimina definitivamente</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 05. POLSO, MANO &AMP; DITA ══════════════════ -->
+
+<div class="district" id="mano">
+  <div class="district-header" style="background:#1a3d6e">
+    <p class="district-num">Distretto 05</p>
+    <h2 class="district-title">Polso, Mano &amp; Dita</h2>
+    <p class="district-sub">Ossa del carpo e metacarpo · Muscoli intrinseci ed estrinseci · Goniometria</p>
+  </div>
+
+  <div class="tabs-bar" style="background:color-mix(in srgb,#1a3d6e 92%,#000)">
+    <button class="tab-btn active" data-dist="mano" data-tab="pal">🦴 Palpazione Ossea</button>
+    <button class="tab-btn" data-dist="mano" data-tab="musc">💪 Esame Muscolare</button>
+    <button class="tab-btn" data-dist="mano" data-tab="artic">📐 Esame Articolare</button>
+  </div>
+
+  <div class="tab-panel active" id="mano-pal">
+    <div class="panel-intro" style="background:#e4ecf6;border-color:#1a3d6e">
+      <span class="panel-badge" style="background:#1a3d6e">🦴 Palpazione Ossea</span>
+      Identificazione dei reperi ossei, tecnica palpatoria e note cliniche.
+    </div>
+    <div class="section-bar" style="background:color-mix(in srgb,#1a3d6e 80%,#000)">Processi Stiloidei e Ossa del Carpo — Faccia Dorsale</div><div class="table-scroll"><table class="tpal">
+  <colgroup><col style="width:21%"><col style="width:27%"><col style="width:52%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#1a3d6e 82%,#000)">
+    <th>Struttura</th><th>Punto di repere / Come trovarlo</th><th>Tecnica pratica &amp; note cliniche</th>
+  </tr></thead>
+  <tbody><tr><td>Processo stiloideo radiale</td><td>Estremità laterale (radiale) del radio distale</td><td>Palpare il radio sul lato laterale/radiale. Il processo si estende più distalmente di quello ulnare. Punto di partenza per lo scafoide.</td></tr><tr><td>Scafoide (navicolare)</td><td>Pavimento della tabacchiera anatomica, lato radiale del carpo</td><td>La <strong>deviazione ulnare del polso</strong> lo rende più palpabile. Il dolore in tabacchiera anatomica = sospetta frattura dello scafoide (è l'osso del carpo più soggetto a frattura).</td></tr><tr><td>Tabacchiera anatomica</td><td>Depressione dorsale-distale allo stiloide radiale, evidente con pollice esteso</td><td>Bordo radiale: abd. lungo + est. breve pollice. Bordo ulnare: est. lungo pollice. Pavimento: scafoide (prossimale) e trapezio (distale). Dolore qui → frattura scafoide o De Quervain.</td></tr><tr><td>Tubercolo di Lister</td><td>Sulla faccia dorsale del radio distale, linea mediana</td><td>Si percepisce come una <strong>piccola prominenza longitudinale</strong>. Divide il II tunnel (est. radiali del carpo) dal III tunnel (est. lungo del pollice). Punto di riferimento cruciale.</td></tr><tr><td>Grande osso (capitato)</td><td>Distalmente al tubercolo di Lister</td><td>Con polso neutro si apprezza una piccola depressione. In <strong>flessione</strong> del polso il capitato scivola fuori dal semilunare e riempie la depressione, rendendosi palpabile.</td></tr><tr><td>Semilunare</td><td>Prossimalmente al grande osso, distalmente al tubercolo di Lister</td><td>La <strong>flessione del polso</strong> lo porta più dorsalmente. Frattura/necrosi = malattia di Kienböck.</td></tr><tr><td>Processo stiloideo ulnare</td><td>Estremità mediale (ulnare) del polso</td><td>In posizione anatomica è leggermente più mediale e anteriore del radiale. L'ulna <strong>non</strong> partecipa direttamente all'art. del polso. Sul suo apice vi è il solco dell'estensore ulnare del carpo.</td></tr><tr><td>Piramidale</td><td>Distalmente allo stiloide ulnare, filiera prossimale</td><td>La <strong>flessione radiale</strong> della mano sposta il piramidale lateralmente allo stiloide ulnare rendendolo più accessibile. Sovrastato dal pisiforme.</td></tr><tr><td>Pisiforme</td><td>Faccia antero-laterale del piramidale, bordo ulnare palmare</td><td>Piccolo osso sesamoideo nel tendine del flessore ulnare del carpo. Ben palpabile sul lato ulnare-palmare del polso. Forma il bordo mediale del canale di Guyon.</td></tr><tr><td>Uncino dell'uncinato</td><td>Appena radialmente e distalmente al pisiforme</td><td>Localizzare: punta del pollice sul pisiforme → la punta indica la posizione dell'uncino. <strong>Bisogna premere con forza</strong>. Forma il bordo radiale del canale di Guyon.</td></tr><tr class="note-row"><td colspan="3">Mnemonica carpo prossimale (radio→ulna): Scafoide – Semilunare – Piramidale – Pisiforme. Distale: Trapezio – Trapezoide – Capitato – Uncinato. | Dolore in tabacchiera anatomica = sospetta frattura scafoide fino a prova contraria.</td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#1a3d6e 80%,#000)">Metacarpi & Falangi</div><div class="table-scroll"><table class="tpal">
+  <colgroup><col style="width:21%"><col style="width:27%"><col style="width:52%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#1a3d6e 82%,#000)">
+    <th>Struttura</th><th>Punto di repere / Come trovarlo</th><th>Tecnica pratica &amp; note cliniche</th>
+  </tr></thead>
+  <tbody><tr><td>Metacarpi II–V</td><td>Dorso della mano, pollice sul palmo e indice sul dorso</td><td>Il II e III sono strettamente ancorati al carpo (immobili → stabilità della pinza). Il IV e V sono più mobili (chiusura palmare ulnare per impugnatura).</td></tr><tr><td>I metacarpo</td><td>Tabacchiera anatomica, più corto e largo degli altri</td><td>Palpare su tutta la lunghezza. Si articola con il trapezio (art. carpometacarpica a sella) permettendo l'opposizione.</td></tr><tr><td>Articolazioni metacarpo-falangee</td><td>Distalmente ai metacarpi — "nocche"</td><td>Con <strong>dita flesse</strong> palpare le nocche; le superfici articolari sono palpabili. Esaminare sia a pugno chiuso che aperto.</td></tr><tr><td>Falangi prossimali, intermedie, distali</td><td>Palpazione digitale bilaterale di ciascuna falange</td><td>Ricercare: tumefazioni (AR = nodi di Bouchard alle PIP, artrosi = nodi di Heberden alle DIP), dolore, asimmetria. Le facce laterali hanno aspetto fusiforme per la capsula e i legamenti collaterali.</td></tr></tbody>
+</table></div>
+  </div>
+
+  <div class="tab-panel" id="mano-musc">
+    <div class="panel-intro" style="background:#e4ecf6;border-color:#1a3d6e">
+      <span class="panel-badge" style="background:#1a3d6e">💪 Esame Muscolare</span>
+      Valutazione manuale della forza secondo il metodo Kendall (scala 0–5). Posizione, fissazione, test e resistenza.
+    </div>
+    <div class="section-bar" style="background:color-mix(in srgb,#1a3d6e 80%,#000)">Muscoli del Pollice — Eminenza Tenar</div><div class="table-scroll"><table class="tmusc">
+  <colgroup><col style="width:19%"><col style="width:18%"><col style="width:13%"><col style="width:28%"><col style="width:22%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#1a3d6e 82%,#000)">
+    <th>Muscolo / Gruppo</th><th>Posizione Paz.</th><th>Fissazione</th><th>Test</th><th>Pressione / Resistenza</th>
+  </tr></thead>
+  <tbody><tr><td>Adduttore del pollice</td><td>Seduto o supino</td><td>Mano fissata o appoggiata al tavolo</td><td>Adduzione del pollice <strong>verso il palmo</strong></td><td>Superficie mediale del pollice → direzione abduzione dal palmo</td></tr><tr><td>Abduttore breve del pollice</td><td>Seduto o supino</td><td>Esaminatore stabilizza la mano</td><td>Abduzione del pollice in <strong>direzione ventrale</strong> dal palmo</td><td>Falange prossimale → direzione adduzione verso il palmo</td></tr><tr><td>Opponente del pollice</td><td>Seduto o supino</td><td>Mano fissata dall'esaminatore</td><td>Flessione + abduzione + lieve rotazione mediale del metacarpo: <strong>unghia visibile in veduta palmare</strong></td><td>Metacarpo → direzione estensione + adduzione con rotazione laterale</td></tr><tr><td>Flessore lungo del pollice</td><td>Supino o seduto</td><td>Metacarpo e falange prossimale fissati in estensione</td><td>Flessione dell'<strong>interfalangea</strong> del pollice</td><td>Superficie palmare della falange distale → direzione estensione</td></tr><tr><td>Flessore breve del pollice</td><td>Supino o seduto</td><td>Esaminatore stabilizza la mano</td><td>Flessione della <strong>metacarpofalangea</strong> senza flessione dell'interfalangea</td><td>Superficie palmare della falange prossimale → direzione estensione</td></tr><tr><td>Estensore lungo del pollice</td><td>Supino o seduto</td><td>Contropressione palmare su I metacarpo + falange prossimale</td><td>Estensione dell'<strong>interfalangea</strong> del pollice</td><td>Superficie dorsale dell'interfalangea → direzione flessione</td></tr><tr><td>Estensore breve del pollice</td><td>Supino o seduto</td><td>Esaminatore stabilizza il polso</td><td>Estensione della <strong>metacarpofalangea</strong> del pollice</td><td>Superficie dorsale della falange prossimale → direzione flessione</td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#1a3d6e 80%,#000)">Interossei, Lombricali e Flessori/Estensori del Polso</div><div class="table-scroll"><table class="tmusc">
+  <colgroup><col style="width:19%"><col style="width:18%"><col style="width:13%"><col style="width:28%"><col style="width:22%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#1a3d6e 82%,#000)">
+    <th>Muscolo / Gruppo</th><th>Posizione Paz.</th><th>Fissazione</th><th>Test</th><th>Pressione / Resistenza</th>
+  </tr></thead>
+  <tbody><tr><td>Interossei dorsali<span class="sub">Mnem. DAB = Dorsali ABducono</span></td><td>Supino o seduto</td><td>Stabilizzare le dita adiacenti</td><td><strong>Abduzione</strong> dalla linea mediana: I°→ indice verso pollice | II°→ medio verso indice | III°→ medio verso anulare | IV°→ anulare verso mignolo</td><td>Falange media → direzione opposta all'abduzione</td></tr><tr><td>Interossei palmari<span class="sub">Mnem. PAD = Palmari ADducono</span></td><td>Supino o seduto</td><td>Stabilizzare le dita adiacenti</td><td><strong>Adduzione</strong> verso la linea mediana: I°→ pollice verso indice | II°→ indice verso medio | III°→ anulare verso medio | IV°→ mignolo verso anulare</td><td>Falange media → direzione opposta all'adduzione</td></tr><tr><td>Flessore superficiale dita (FSD)</td><td>Supino o seduto</td><td>MCF stabilizzata; polso neutro</td><td>Flessione delle <strong>IFP</strong> 2°–5°. IFD resta in estensione</td><td>Superficie palmare falange media → estensione</td></tr><tr><td>Flessore profondo dita (FPD)</td><td>Supino o seduto</td><td>Falangi prossimali e medie fissate; polso neutro</td><td>Flessione delle <strong>IFD</strong> 2°–5°</td><td>Superficie palmare falange distale → estensione</td></tr><tr><td>FCR — Flessore radiale del carpo</td><td>Avambraccio quasi in supinazione al tavolo</td><td>—</td><td>Flessione del polso verso il <strong>lato radiale</strong></td><td>Eminenza tenar → estensione verso lato ulnare</td></tr><tr><td>FCU — Flessore ulnare del carpo</td><td>Avambraccio in supinazione completa al tavolo</td><td>—</td><td>Flessione del polso verso il <strong>lato ulnare</strong></td><td>Eminenza ipotenar → estensione verso lato radiale</td></tr><tr><td>ECRL — Est. radiale lungo del carpo</td><td>Seduto, gomito ~30° dall'estensione. Avambraccio pronato al tavolo</td><td>—</td><td>Estensione del polso verso il <strong>lato radiale</strong>; dita si lasciano flettere</td><td>Dorso mano lungo II–III metacarpo → flessione verso lato ulnare</td></tr><tr><td>ECRB — Est. radiale breve del carpo<span class="sub">Test diff. vs ECRL</span></td><td>Seduto, <strong>gomito completamente flesso</strong> (accorcia il lungo). Avambraccio pronato</td><td>—</td><td>Estensione del polso verso il <strong>lato radiale</strong></td><td>Dorso mano lungo II–III metacarpo → flessione verso lato ulnare</td></tr><tr><td>ECU — Est. ulnare del carpo</td><td>Avambraccio in <strong>pronazione completa</strong></td><td>—</td><td>Estensione del polso verso il <strong>lato ulnare</strong></td><td>Dorso mano lungo V metacarpo → flessione verso lato radiale</td></tr><tr class="note-row"><td colspan="5">FSD vs FPD: nel Superficiale si fissa la MCF e lavorano le IFP; nel Profondo si fissano falangi prossimali + medie e lavorano le IFD. | ECRL vs ECRB: gomito esteso isola il lungo; gomito completamente flesso lo accorcia e isola il breve.</td></tr></tbody>
+</table></div>
+  </div>
+
+  <div class="tab-panel" id="mano-artic">
+    <div class="panel-intro" style="background:#e4ecf6;border-color:#1a3d6e">
+      <span class="panel-badge" style="background:#1a3d6e">📐 Esame Articolare</span>
+      Goniometria clinica, metodo SFTR. Perno, bracci del goniometro, end-feel e compensi.
+    </div>
+    <div class="rom-strip" style="background:color-mix(in srgb,#1a3d6e 90%,#000)"><span class="rom-strip-label">ROM →&nbsp;</span><span class="rom-strip-item">Polso S 85°–0–85°</span><span class="rom-strip-item">Polso F 15°–0–45°</span><span class="rom-strip-item">1ª MCF S 30°–0–100°</span><span class="rom-strip-item">1ª MCF F 30°–0–30°</span><span class="rom-strip-item">IFP S 0°–0–130°</span><span class="rom-strip-item">IFD S 5°–0–90°</span><span class="rom-strip-item">CMC pollice 30°–0–50°</span><span class="rom-strip-item">MCF pollice 20°–0–70°</span></div><div class="table-scroll"><table class="tartic">
+  <colgroup><col style="width:20%"><col style="width:15%"><col style="width:22%"><col style="width:23%"><col style="width:20%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#1a3d6e 82%,#000)">
+    <th>Posizione Paziente</th><th>Perno</th><th>Bracci del Goniometro</th><th>End-Feel</th><th>Compensi &amp; Note</th>
+  </tr></thead>
+  <tbody><tr class="mov-head" style="background:color-mix(in srgb,#1a3d6e 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Polso — Estensione–Flessione</span><span class="mov-sub">Piano S — dita libere</span><span class="rom-chip">S 85°–0–85°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Avambraccio pronato, mano in posizione 0 <em>fuori</em> dal piano d'appoggio, <strong>dita libere</strong></td><td>Pieghe cutanee del polso (faccia ulnare)</td><td><strong>Braccio fisso:</strong> asse long. avambraccio dal lato <strong>ulnare</strong>. <strong>Braccio mobile:</strong> parallelo all'asse del V metacarpo. ⚠ Lettura angolo supplementare</td><td><span class="ef ef-f">Est. FERMA</span>: tensioni legamentose e capsulari. <span class="ef ef-r">RIGIDA</span>: contatto radio–ossa carpo (scafoide e semilunare).<br><span class="ef ef-f">Fless. FERMA</span>: tensioni legamentose e capsulari</td><td>Test con dita estese: valuta anche i flessori delle dita. Test con dita flesse: valuta anche gli estensori.</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#1a3d6e 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Polso — Deviazione Radiale–Ulnare</span><span class="mov-sub">Piano F</span><span class="rom-chip">F 15°–0–45°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Avambraccio pronato, polso in posizione neutra di flesso-estensione</td><td>Pieghe cutanee del polso in corrispondenza dell'<strong>osso capitato</strong></td><td><strong>Braccio fisso:</strong> asse long. avambraccio. <strong>Braccio mobile:</strong> asse della mano (III metacarpo). ⚠ Lettura angolo supplementare</td><td><span class="ef ef-f">Dev. radiale FERMA</span>: tensioni legamentose. <span class="ef ef-r">RIGIDA</span>: contatto stiloideo radiale–scafoide.<br><span class="ef ef-f">Dev. ulnare FERMA</span>: tensioni legamentose capsulari</td><td>Evitare flessione o estensione del polso durante la deviazione. La dev. ulnare (~45°) è circa 3 volte maggiore della radiale (~15°) per la presenza dello stiloide radiale.</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#1a3d6e 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Dita Lunghe — MCF Est.–Fless. (1ª falange)</span><span class="mov-sub">Piano S</span><span class="rom-chip">S 30°–0–90°→100°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>—</td><td>Testa del metacarpo</td><td><strong>Braccio fisso:</strong> asse del metacarpo. <strong>Braccio mobile:</strong> asse della 1ª falange. ⚠ Lettura angolo supplementare</td><td><span class="ef ef-f">FERMA</span>: tensioni capsulo-legamentose</td><td>ROM maggiore se le dita adiacenti accompagnano il dito in esame (riduce tensione del legamento palmare interdigitale). ROM aumenta da indice a mignolo.</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#1a3d6e 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Dita Lunghe — IFP Est.–Fless. (2ª falange)</span><span class="mov-sub">Piano S</span><span class="rom-chip">S 0°–0–90°→130°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>—</td><td>Interfalangea prossimale</td><td><strong>Braccio fisso:</strong> asse long. falange prossimale. <strong>Braccio mobile:</strong> asse long. falange media. ⚠ Lettura angolo supplementare</td><td><span class="ef ef-f">FERMA</span>: tensioni capsulo-legamentose</td><td>ROM maggiore per dita mediali. Fissare la falange prossimale per isolare la IFP.</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#1a3d6e 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Dita Lunghe — IFD Est.–Fless. (3ª falange)</span><span class="mov-sub">Piano S</span><span class="rom-chip">S 5°–0–60°→90°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>—</td><td>Interfalangea distale</td><td><strong>Braccio fisso:</strong> asse long. falange media. <strong>Braccio mobile:</strong> asse long. falange distale. ⚠ Lettura angolo supplementare</td><td><span class="ef ef-f">FERMA</span>: tensioni capsulo-legamentose</td><td>Come per IFP. Fissare falangi prossimale e media per isolare l'IFD.</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#1a3d6e 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Pollice — CMC Est.–Fless.</span><span class="mov-sub">Posizione 0: I metacarpo a ~30° in fuori e ~30° in avanti</span><span class="rom-chip">30°–0–50°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>—</td><td>Trapezio</td><td><strong>Braccio fisso:</strong> asse long. I metacarpo in pos. 0. <strong>Braccio mobile:</strong> asse long. I metacarpo a movimento compiuto</td><td><span class="ef ef-f">FERMA</span>: tensioni capsulo-legamentose</td><td>L'art. trapeziometacarpale è a sella (sellar joint) con 2 gradi di libertà principali + opposizione come movimento combinato.</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#1a3d6e 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Pollice — MCF Est.–Fless. (1ª falange)</span><span class="rom-chip">20°–0–70°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>—</td><td>Metacarpofalangea del pollice</td><td><strong>Braccio fisso:</strong> asse long. I metacarpo. <strong>Braccio mobile:</strong> asse long. 1ª falange. ⚠ Lettura angolo supplementare</td><td><span class="ef ef-f">FERMA</span>: tensioni capsulo-legamentose</td><td>Fissare il I metacarpo per escludere il contributo della CMC.</td>
+</tr><tr class="note-row"><td colspan="5">Valutazione globale del pollice: distanza lineare massima (opposizione completa) e minima (adduzione massima) tra il polpastrello del pollice e la testa del V metacarpo = indice attendibile della motilità complessiva (CMC + MCF + IFP).</td></tr></tbody>
+</table></div>
+  </div>
+
+  <!-- VIDEO SLOT -->
+
+  <div class="video-district" style="border-top:3px solid #1a3d6e">
+    <div class="video-district-header" style="background:color-mix(in srgb,#1a3d6e 92%,#000)">
+      <span>🎬</span> Video dimostrativi — Polso, Mano &amp; Dita
+    </div>
+    <div class="vid-zone" id="vz-v05" style="--dk:#1a3d6e">
+      <div class="vid-side-bar" style="background:color-mix(in srgb,#1a3d6e 40%,white)"></div>
+      <div class="vid-drop">
+        <input type="file" accept="video/*" tabindex="-1">
+        <div class="vid-icon" style="background:color-mix(in srgb,#1a3d6e 15%,white)">🎬</div>
+        <div class="vid-label">
+          <span class="vid-label-main" style="color:#1a3d6e">Aggiungi video dimostrativo per questo distretto</span>
+          <span class="vid-label-sub">Trascina qui un file video o clicca · MP4, MOV, AVI, WebM · incorporato permanentemente nel file</span>
+        </div>
+      </div>
+      <div class="vid-progress">
+        <div class="vid-icon" style="background:#deeaf6">⏳</div>
+        <div class="vid-progress-inner">
+          <div class="vid-progress-label">Incorporamento in corso…</div>
+          <div class="vid-progress-bar-wrap"><div class="vid-progress-bar" style="background:#1a3d6e"></div></div>
+          <div class="vid-progress-sub"></div>
+        </div>
+      </div>
+      <div class="vid-loaded">
+        <div class="vid-player-wrap" style="border-color:color-mix(in srgb,#1a3d6e 40%,white)">
+          <video preload="metadata"></video>
+        </div>
+        <div class="vid-info">
+          <span class="vid-filename"></span>
+          <span class="vid-filesize"></span>
+          <span class="vid-embedded-badge" style="background:color-mix(in srgb,#1a3d6e 15%,white);color:#1a3d6e">✓ Incorporato nel file</span>
+        </div>
+        <div class="vid-actions">
+          <button class="vid-btn vid-btn-play" data-action="play" style="border-color:color-mix(in srgb,#1a3d6e 40%,white);color:#1a3d6e">▶ Riproduci</button>
+          <button class="vid-btn vid-btn-del" data-action="del">🗑 Elimina video</button>
+        </div>
+      </div>
+      <div class="vid-confirm">
+        <div class="vid-confirm-icon">⚠️</div>
+        <div class="vid-confirm-body">
+          <div class="vid-confirm-title">Eliminare definitivamente questo video?</div>
+          <div class="vid-confirm-sub">Il video <strong><span class="vid-confirm-name"></span></strong> verrà rimosso. Dopo aver eliminato, <strong>salva il file</strong> per rendere la modifica permanente.</div>
+        </div>
+        <div class="vid-confirm-actions">
+          <button class="vid-btn vid-btn-cancel" data-action="cancel-del">← Annulla</button>
+          <button class="vid-btn vid-btn-confirm-del" data-action="confirm-del">Sì, elimina definitivamente</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 06. ANCA &AMP; BACINO ══════════════════ -->
+
+<div class="district" id="anca">
+  <div class="district-header" style="background:#3a3a08">
+    <p class="district-num">Distretto 06</p>
+    <h2 class="district-title">Anca &amp; Bacino</h2>
+    <p class="district-sub">Cingolo pelvico · Muscoli dell'anca · Goniometria dell'anca</p>
+  </div>
+
+  <div class="tabs-bar" style="background:color-mix(in srgb,#3a3a08 92%,#000)">
+    <button class="tab-btn active" data-dist="anca" data-tab="pal">🦴 Palpazione Ossea</button>
+    <button class="tab-btn" data-dist="anca" data-tab="musc">💪 Esame Muscolare</button>
+    <button class="tab-btn" data-dist="anca" data-tab="artic">📐 Esame Articolare</button>
+  </div>
+
+  <div class="tab-panel active" id="anca-pal">
+    <div class="panel-intro" style="background:#f4f4e0;border-color:#3a3a08">
+      <span class="panel-badge" style="background:#3a3a08">🦴 Palpazione Ossea</span>
+      Identificazione dei reperi ossei, tecnica palpatoria e note cliniche.
+    </div>
+    <div class="section-bar" style="background:color-mix(in srgb,#3a3a08 80%,#000)">Faccia Anteriore</div><div class="table-scroll"><table class="tpal">
+  <colgroup><col style="width:21%"><col style="width:27%"><col style="width:52%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#3a3a08 82%,#000)">
+    <th>Struttura</th><th>Punto di repere / Come trovarlo</th><th>Tecnica pratica &amp; note cliniche</th>
+  </tr></thead>
+  <tbody><tr><td>SIAS (Spine Iliache Antero Superiori)</td><td>Anteriormente, repere più accessibile del cingolo pelvico</td><td>Mettersi davanti al paziente con le mani intorno al tronco: pollici sulle SIAS, dita sulla cresta iliaca. Normalmente allo stesso livello orizzontale (obliquità pelvica se asimmetriche). Origine del sartorio e del TFL.</td></tr><tr><td>Cresta iliaca</td><td>Bordo superiore dell'ileo, interamente sottocutaneo</td><td>Nessun muscolo <em>passa sopra</em> la cresta, permettendone la palpazione lungo <strong>tutta la lunghezza</strong>. Un'asimmetria di livello indica obliquità pelvica.</td></tr><tr><td>Tubercolo iliaco</td><td>~8 cm lateralmente all'apice della cresta, lungo il bordo laterale</td><td>Pollici sulle SIAS → spostarsi lungo il bordo laterale della cresta per circa 8 cm → si percepisce il tubercolo (punto più largo del cingolo pelvico).</td></tr><tr><td>Gran trocantere del femore (repere anteriore)</td><td>Con pollici sulle SIAS, spostare le dita posteriormente</td><td>Il bordo posteriore del gran trocantere è facilmente palpabile. La porzione anteriore è coperta dal TFL e dal gluteo medio. I gran trocanteri devono essere allo stesso livello: dislivelli = lussazione congenita o frattura.</td></tr><tr><td>Tubercoli pubici</td><td>Lungo la piega inguinale verso il basso</td><td>Con dita sul gran trocantere, spostare i pollici lungo la piega inguinale → tubercoli pubici. Inserzione del legamento inguinale e dei muscoli adduttori. Dolorabilità = pubalgia, osteite pubica.</td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#3a3a08 80%,#000)">Faccia Posteriore & Articolazione Sacro-Iliaca</div><div class="table-scroll"><table class="tpal">
+  <colgroup><col style="width:21%"><col style="width:27%"><col style="width:52%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#3a3a08 82%,#000)">
+    <th>Struttura</th><th>Punto di repere / Come trovarlo</th><th>Tecnica pratica &amp; note cliniche</th>
+  </tr></thead>
+  <tbody><tr><td>SIPS (Spine Iliache Postero Superiori)</td><td>Immediatamente sotto le fossette sopraglutee (dimples)</td><td>Le SIPS giacciono al di sotto delle fossette poste sopra le natiche. Seguire il bordo della cresta iliaca posteriormente. Sono all'altezza di S2.</td></tr><tr><td>Gran trocantere (repere posteriore)</td><td>Mantenendo il pollice sulle SIPS, spostare le dita verso il basso</td><td>Anche dalla faccia posteriore si trova il bordo posteriore del gran trocantere. Approccio utile per la palpazione in posizione prona o laterale.</td></tr><tr><td>Tuberosità ischiatica</td><td>Centro della natica a livello della piega glutea</td><td>Ad anca estesa: difficile da palpare (coperta dal grande gluteo). Ad <strong>anca flessa</strong>: il grande gluteo si sposta cranialmente facilitando la palpazione. Sede di inserzione degli ischio-crurali.</td></tr><tr><td>Articolazione sacro-iliaca</td><td>Non direttamente palpabile — coperta dall'ileo e dai legamenti</td><td>Il centro dell'art. è a livello di S2 (all'altezza delle SIPS). Si valuta la mobilità con paziente prono: sollevare l'emibacino controlaterale tenendo due dita a cavallo dell'art. → il movimento è piccolo. Dolorabilità del legamento sacro-iliaco dorsale lungo (LDL) è clinicamente significativa.</td></tr><tr class="note-row"><td colspan="3">Sequenza anteriore: SIAS → cresta iliaca → tubercolo iliaco → gran trocantere → tubercoli pubici. Sequenza posteriore: SIPS → gran trocantere → tuberosità ischiatica. | Gran trocanteri e SIAS allo stesso livello = simmetria pelvica.</td></tr></tbody>
+</table></div>
+  </div>
+
+  <div class="tab-panel" id="anca-musc">
+    <div class="panel-intro" style="background:#f4f4e0;border-color:#3a3a08">
+      <span class="panel-badge" style="background:#3a3a08">💪 Esame Muscolare</span>
+      Valutazione manuale della forza secondo il metodo Kendall (scala 0–5). Posizione, fissazione, test e resistenza.
+    </div>
+    <div class="section-bar" style="background:color-mix(in srgb,#3a3a08 80%,#000)">Flessori dell'Anca</div><div class="table-scroll"><table class="tmusc">
+  <colgroup><col style="width:19%"><col style="width:18%"><col style="width:13%"><col style="width:28%"><col style="width:22%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#3a3a08 82%,#000)">
+    <th>Muscolo / Gruppo</th><th>Posizione Paz.</th><th>Fissazione</th><th>Test</th><th>Pressione / Resistenza</th>
+  </tr></thead>
+  <tbody><tr><td>Flessori anca (test di gruppo)</td><td>Seduto, ginocchia piegate, mani sul bordo del lettino</td><td>Peso del tronco</td><td>Flessione anca a ginocchia piegate: <strong>sollevare la coscia</strong></td><td>Faccia anteriore della coscia → estensione</td></tr><tr><td>Ileopsoas (test isolato da seduto)</td><td>Seduto, ginocchia piegate, mani sul bordo del lettino</td><td>Peso del tronco</td><td><strong>Flessione completa dell'anca</strong> con ginocchio piegato</td><td>Faccia ant. della spalla + coscia → estensione dell'anca</td></tr><tr><td>Ileopsoas (test da supino)</td><td>Supino</td><td>Cresta iliaca opposta fissata; quadricipite fissa il ginocchio</td><td>Flessione anca in <strong>lieve abduzione + lieve rotazione laterale</strong></td><td>Faccia antero-mediale della gamba → estensione + lieve abduzione</td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#3a3a08 80%,#000)">Estensori, Abduttori e Adduttori</div><div class="table-scroll"><table class="tmusc">
+  <colgroup><col style="width:19%"><col style="width:18%"><col style="width:13%"><col style="width:28%"><col style="width:22%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#3a3a08 82%,#000)">
+    <th>Muscolo / Gruppo</th><th>Posizione Paz.</th><th>Fissazione</th><th>Test</th><th>Pressione / Resistenza</th>
+  </tr></thead>
+  <tbody><tr><td>Grande gluteo</td><td>Prono, <strong>ginocchio flesso ≥90°</strong> (esclude i flessori del ginocchio)</td><td>Muscoli dorsali + addominali + flessori dell'anca. Mano sul bacino</td><td>Estensione dell'anca con ginocchio flesso</td><td>Superficie posteriore distale coscia → flessione dell'anca</td></tr><tr><td>Medio gluteo</td><td>Decubito laterale, gamba sottostante piegata</td><td>Esaminatore stabilizza il bacino</td><td>Abduzione anca con <strong>breve estensione + lieve rotazione esterna</strong> (Kendall)</td><td>Gamba vicino alla caviglia → adduzione + lieve flessione</td></tr><tr><td>Piccolo gluteo</td><td>Decubito laterale</td><td>Stabilizzazione del bacino</td><td>Abduzione anca in <strong>posizione neutra</strong> per flesso-estensione e rotazione</td><td>Gamba → adduzione + leggerissima estensione</td></tr><tr><td>Adduttori<span class="sub">Pettineo · Gran add. · Gracile · Add. breve/lungo</span></td><td>Decubito laterale sul lato in esame, corpo in linea retta</td><td>Esaminatore sostiene la gamba superiore in abduzione. Paziente si aggrappa al bordo del lettino</td><td>Adduzione arto sottostante <strong>senza flettere né ruotare né estendere l'anca</strong></td><td>Faccia mediale distale coscia → abduzione</td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#3a3a08 80%,#000)">Rotatori dell'Anca e Muscoli Biarticolari</div><div class="table-scroll"><table class="tmusc">
+  <colgroup><col style="width:19%"><col style="width:18%"><col style="width:13%"><col style="width:28%"><col style="width:22%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#3a3a08 82%,#000)">
+    <th>Muscolo / Gruppo</th><th>Posizione Paz.</th><th>Fissazione</th><th>Test</th><th>Pressione / Resistenza</th>
+  </tr></thead>
+  <tbody><tr><td>Rotatori mediali<span class="sub">TFL · Piccolo e Medio gluteo</span></td><td>Seduto, ginocchia piegate, mani sul bordo del lettino</td><td>Peso del tronco</td><td>Rotazione mediale della coscia (gamba verso l'<strong>esterno</strong>)</td><td>Lato mediale distale coscia + lato laterale gamba sopra la caviglia</td></tr><tr><td>Rotatori laterali<span class="sub">Piriforme · Q. femore · Otturatori · Gemelli</span></td><td>Seduto, ginocchia piegate, mani sul bordo del lettino</td><td>Peso del tronco</td><td>Rotazione laterale della coscia (gamba verso l'<strong>interno</strong>)</td><td>Lato laterale distale coscia + lato mediale gamba sopra la caviglia</td></tr><tr><td>Sartorio</td><td>Supino</td><td>Non necessaria</td><td>Rotazione laterale + abduzione + flessione coscia con <strong>flessione del ginocchio</strong></td><td>Superficie antero-laterale distale coscia + gamba → estensione ginocchio</td></tr><tr><td>Tensore della fascia lata (TFL)</td><td>Supino</td><td>Paziente si aggrappa al lettino</td><td>Abduzione + flessione + <strong>rotazione mediale</strong> anca, ginocchio disteso</td><td>Gamba → estensione + adduzione</td></tr><tr class="note-row"><td colspan="5">Segno di Trendelenburg: in appoggio monopodalico, se gli abduttori sono deboli il bacino cade sul lato opposto. | Test Thomas modificato: lombo-sacrale al tavolo → coscia testata deve toccare il piano, ginocchio si flette ~80°.</td></tr></tbody>
+</table></div>
+  </div>
+
+  <div class="tab-panel" id="anca-artic">
+    <div class="panel-intro" style="background:#f4f4e0;border-color:#3a3a08">
+      <span class="panel-badge" style="background:#3a3a08">📐 Esame Articolare</span>
+      Goniometria clinica, metodo SFTR. Perno, bracci del goniometro, end-feel e compensi.
+    </div>
+    <div class="rom-strip" style="background:color-mix(in srgb,#3a3a08 90%,#000)"><span class="rom-strip-label">ROM →&nbsp;</span><span class="rom-strip-item">S(gin°0) 20°–0–90°</span><span class="rom-strip-item">S(gin°90) 10°–0–140°</span><span class="rom-strip-item">F 45°–0–15°</span><span class="rom-strip-item">R(S°0) 30°–0–25°</span><span class="rom-strip-item">R(S°90) 50°–0–30°</span></div><div class="table-scroll"><table class="tartic">
+  <colgroup><col style="width:20%"><col style="width:15%"><col style="width:22%"><col style="width:23%"><col style="width:20%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#3a3a08 82%,#000)">
+    <th>Posizione Paziente</th><th>Perno</th><th>Bracci del Goniometro</th><th>End-Feel</th><th>Compensi &amp; Note</th>
+  </tr></thead>
+  <tbody><tr class="mov-head" style="background:color-mix(in srgb,#3a3a08 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Estensione – Flessione</span><span class="mov-sub">Ginocchio esteso per esame articolare puro</span><span class="rom-chip">S(gin°0) 20°–0–90°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Supino. Per estensione: paziente obliquo rispetto al lettino, arto controlaterale in massima flessione. Per flessione: arto controlaterale esteso</td><td>Grande trocantere (incrocio linea bitrocanterica e asse long. della coscia)</td><td><strong>Braccio fisso:</strong> asse del bacino (perpendicolare a SIAS–SIPS), reso solidale al bacino. <strong>Braccio mobile:</strong> asse long. del femore. ⚠ Sottrarre 10° per la flessione; aggiungere 10° per l'estensione</td><td><span class="ef ef-f">Est. FERMA</span>: capsula anteriore, tutti i legamenti (in part. fascio inferiore del leg. di Bertin), ileopsoas.<br><span class="ef ef-m">Fless. MORBIDA</span>: contatto faccia ant. collo femore con leg. inguinale e tessuti molli periarticolari</td><td>Evitare movimenti del bacino (antiversione per la flessione; retroversione per l'estensione).</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#3a3a08 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Estensione – Flessione</span><span class="mov-sub">Ginocchio flesso — elimina l'influenza degli ischio-crurali</span><span class="rom-chip">S(gin°90) 10°–0–140°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Supino, ginocchio flesso a 90°. La differenza tra questo ROM (140°) e quello a ginocchio esteso (90°) fornisce informazioni sulla lunghezza degli ischio-crurali</td><td>Grande trocantere</td><td>Come sopra (braccio fisso solidale al bacino, braccio mobile sul femore). Correzione +/–10°</td><td>Come sopra</td><td>La differenza di ROM tra gin°0 e gin°90 è un indice indiretto della brevità degli ischio-crurali.</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#3a3a08 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Abduzione – Adduzione</span><span class="mov-sub">Piano F</span><span class="rom-chip">F 45°–0–15°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Supino, bacino fissato. Per abd.: coscia controlaterale abdotta per stabilizzare il bacino. Per add.: coscia controlaterale flessa o abdotta</td><td>Testa del femore (incrocio linea bitrocanterica e asse long. coscia)</td><td><strong>Braccio fisso:</strong> sulla linea bitrocanterica. <strong>Braccio mobile:</strong> asse long. coscia. Lettura: gradi eccedenti ai 90° per abd.; gradi mancanti ai 90° per add.</td><td><span class="ef ef-f">Abd. FERMA</span>: leg. ischio- e pubo-femorali, capsula inf., muscoli adduttori. <span class="ef ef-r">RIGIDA</span>: contatto collo femore–ciglio cotiloideo.<br><span class="ef ef-f">Add. FERMA</span>: leg. ileo- e ischio-femorali, capsula superiore, muscoli abduttori</td><td>Punta dei piedi verso il soffitto (evitare rotazioni). Controllare l'inclinazione del bacino.</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#3a3a08 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Rotazione Est.–Int.</span><span class="mov-sub">Anca in pos. 0 — paziente prono</span><span class="rom-chip">R(S°0) 30°–0–25°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Prono, anca in posizione 0 (neutra), ginocchio flesso a 90°. La gamba = braccio di leva</td><td>Asse di rotazione al di sotto della <strong>rotula</strong></td><td><strong>Braccio fisso:</strong> asse long. gamba in posizione 0. <strong>Braccio mobile:</strong> asse long. gamba a movimento compiuto</td><td><span class="ef ef-f">RE FERMA</span>: leg. ileo- e pubo-femorali e capsula anteriore.<br><span class="ef ef-f">RI FERMA</span>: leg. ischio-femorale, muscoli extrarotatori, capsula posteriore</td><td>Evitare movimenti di rotazione del bacino-tronco.</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#3a3a08 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Rotazione Est.–Int.</span><span class="mov-sub">Anca flessa a 90° — paziente seduto. ROM maggiore per detensione capsulolegamentosa ant.</span><span class="rom-chip">R(S°90) 50°–0–30°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Seduto sul bordo del lettino, anca e ginocchio flessi a 90°. La posizione flessa de-tende la capsula anteriore</td><td>Asse di rotazione al di sotto della <strong>rotula</strong></td><td>Come sopra</td><td>Come sopra</td><td>Evitare movimenti di adduzione-estensione o abduzione-flessione della coscia e inclinazioni del bacino-tronco.</td>
+</tr></tbody>
+</table></div>
+  </div>
+
+  <!-- VIDEO SLOT -->
+
+  <div class="video-district" style="border-top:3px solid #3a3a08">
+    <div class="video-district-header" style="background:color-mix(in srgb,#3a3a08 92%,#000)">
+      <span>🎬</span> Video dimostrativi — Anca &amp; Bacino
+    </div>
+    <div class="vid-zone" id="vz-v06" style="--dk:#3a3a08">
+      <div class="vid-side-bar" style="background:color-mix(in srgb,#3a3a08 40%,white)"></div>
+      <div class="vid-drop">
+        <input type="file" accept="video/*" tabindex="-1">
+        <div class="vid-icon" style="background:color-mix(in srgb,#3a3a08 15%,white)">🎬</div>
+        <div class="vid-label">
+          <span class="vid-label-main" style="color:#3a3a08">Aggiungi video dimostrativo per questo distretto</span>
+          <span class="vid-label-sub">Trascina qui un file video o clicca · MP4, MOV, AVI, WebM · incorporato permanentemente nel file</span>
+        </div>
+      </div>
+      <div class="vid-progress">
+        <div class="vid-icon" style="background:#deeaf6">⏳</div>
+        <div class="vid-progress-inner">
+          <div class="vid-progress-label">Incorporamento in corso…</div>
+          <div class="vid-progress-bar-wrap"><div class="vid-progress-bar" style="background:#3a3a08"></div></div>
+          <div class="vid-progress-sub"></div>
+        </div>
+      </div>
+      <div class="vid-loaded">
+        <div class="vid-player-wrap" style="border-color:color-mix(in srgb,#3a3a08 40%,white)">
+          <video preload="metadata"></video>
+        </div>
+        <div class="vid-info">
+          <span class="vid-filename"></span>
+          <span class="vid-filesize"></span>
+          <span class="vid-embedded-badge" style="background:color-mix(in srgb,#3a3a08 15%,white);color:#3a3a08">✓ Incorporato nel file</span>
+        </div>
+        <div class="vid-actions">
+          <button class="vid-btn vid-btn-play" data-action="play" style="border-color:color-mix(in srgb,#3a3a08 40%,white);color:#3a3a08">▶ Riproduci</button>
+          <button class="vid-btn vid-btn-del" data-action="del">🗑 Elimina video</button>
+        </div>
+      </div>
+      <div class="vid-confirm">
+        <div class="vid-confirm-icon">⚠️</div>
+        <div class="vid-confirm-body">
+          <div class="vid-confirm-title">Eliminare definitivamente questo video?</div>
+          <div class="vid-confirm-sub">Il video <strong><span class="vid-confirm-name"></span></strong> verrà rimosso. Dopo aver eliminato, <strong>salva il file</strong> per rendere la modifica permanente.</div>
+        </div>
+        <div class="vid-confirm-actions">
+          <button class="vid-btn vid-btn-cancel" data-action="cancel-del">← Annulla</button>
+          <button class="vid-btn vid-btn-confirm-del" data-action="confirm-del">Sì, elimina definitivamente</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 07. GINOCCHIO ══════════════════ -->
+
+<div class="district" id="ginocchio">
+  <div class="district-header" style="background:#0d3b56">
+    <p class="district-num">Distretto 07</p>
+    <h2 class="district-title">Ginocchio</h2>
+    <p class="district-sub">Reperi ossei · Muscoli del ginocchio · Goniometria del ginocchio</p>
+  </div>
+
+  <div class="tabs-bar" style="background:color-mix(in srgb,#0d3b56 92%,#000)">
+    <button class="tab-btn active" data-dist="ginocchio" data-tab="pal">🦴 Palpazione Ossea</button>
+    <button class="tab-btn" data-dist="ginocchio" data-tab="musc">💪 Esame Muscolare</button>
+    <button class="tab-btn" data-dist="ginocchio" data-tab="artic">📐 Esame Articolare</button>
+  </div>
+
+  <div class="tab-panel active" id="ginocchio-pal">
+    <div class="panel-intro" style="background:#e0eff6;border-color:#0d3b56">
+      <span class="panel-badge" style="background:#0d3b56">🦴 Palpazione Ossea</span>
+      Identificazione dei reperi ossei, tecnica palpatoria e note cliniche.
+    </div>
+    <div class="section-bar" style="background:color-mix(in srgb,#0d3b56 80%,#000)">Faccia Mediale</div><div class="table-scroll"><table class="tpal">
+  <colgroup><col style="width:21%"><col style="width:27%"><col style="width:52%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#0d3b56 82%,#000)">
+    <th>Struttura</th><th>Punto di repere / Come trovarlo</th><th>Tecnica pratica &amp; note cliniche</th>
+  </tr></thead>
+  <tbody><tr><td>Piatto tibiale mediale</td><td>Linea interarticolare, fossetta mediale al tendine sottorotuleo</td><td>Spingere verso il basso con il pollice nella fossetta mediale fino al <strong>bordo superiore acuto</strong> del piatto tibiale. Su questo bordo si attacca il menisco mediale.</td></tr><tr><td>Tuberosità tibiale</td><td>Seguire il tendine sottorotuleo fino alla sua inserzione</td><td>La prominenza ossea sottostante al ginocchio, punto di inserzione del tendine sottorotuleo. In bambini/adolescenti può essere dolente (morbo di Osgood-Schlatter).</td></tr><tr><td>Cresta tibiale</td><td>Distalmente alla tuberosità tibiale, linea anteriore della tibia</td><td>Scendendo dalla tuberosità si sente la cresta tibiale anteriore, sottocutanea per tutta la sua lunghezza fino alla caviglia.</td></tr><tr><td>Condilo femorale mediale</td><td>Dalla rima articolare mediale → spostarsi verso l'alto</td><td>Con il ginocchio flesso <strong>oltre 90°</strong>, la maggior parte della superficie condiloidea diventa palpabile. Dolente in artrosi o lesioni meniscali mediali.</td></tr><tr><td>Tubercolo degli adduttori</td><td>Porzione posteriore del condilo femorale mediale</td><td>Sentire la depressione naturale tra il vasto mediale e gli ischio-crurali. Inserzione del grande adduttore.</td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#0d3b56 80%,#000)">Faccia Laterale & Anteriore</div><div class="table-scroll"><table class="tpal">
+  <colgroup><col style="width:21%"><col style="width:27%"><col style="width:52%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#0d3b56 82%,#000)">
+    <th>Struttura</th><th>Punto di repere / Come trovarlo</th><th>Tecnica pratica &amp; note cliniche</th>
+  </tr></thead>
+  <tbody><tr><td>Piatto tibiale laterale</td><td>Fossetta laterale al tendine sottorotuleo</td><td>Spingere in basso sulla fossetta laterale fino al bordo superiore. Palpabile lungo il bordo fino al contatto tra tibia e femore.</td></tr><tr><td>Tubercolo laterale (Gerdy)</td><td>Immediatamente sotto il piatto tibiale laterale</td><td>Grossa protuberanza ossea, punto di inserzione del tratto ilio-tibiale.</td></tr><tr><td>Condilo femorale laterale</td><td>Dalla rima articolare laterale → spostarsi verso l'alto</td><td>Con ginocchio flesso oltre 90°, la maggior parte della superficie diventa palpabile.</td></tr><tr><td>Epicondilo femorale laterale</td><td>Lateralmente al condilo femorale laterale</td><td>Sede di inserzione del legamento collaterale laterale (fibulare).</td></tr><tr><td>Testa del perone</td><td>Alla stessa altezza del tubercolo tibiale, lateralmente</td><td>Sede di inserzione del bicipite femorale. Il nervo peroniero comune vi decorre posteriormente (vulnerabile ai traumi).</td></tr><tr><td>Rotula</td><td>Faccia anteriore del ginocchio</td><td>La rotula è <strong>fissa nella doccia trocleare a ginocchio flesso</strong> e <strong>mobile in estensione</strong>. Eventuale ballottamento rotuleo indica versamento intraarticolare.</td></tr><tr><td>Doccia trocleare</td><td>Al di sopra della rotula verso la linea mediana</td><td>Il solco trocleareo è il binario in cui scivola la rotula. Palpabile al di sopra della rotula. L'angolo Q (~170°) esprime il valgismo funzionale del ginocchio; se aumenta → rischio condromalacia femoro-rotulea.</td></tr><tr class="note-row"><td colspan="3">Sequenza mediale: Piatto tibiale mediale → tuberosità tibiale → cresta tibiale → condilo femorale mediale → tubercolo adduttori. Sequenza laterale: Piatto tibiale laterale → tubercolo Gerdy → condilo femorale laterale → epicondilo lat. → testa del perone.</td></tr></tbody>
+</table></div>
+  </div>
+
+  <div class="tab-panel" id="ginocchio-musc">
+    <div class="panel-intro" style="background:#e0eff6;border-color:#0d3b56">
+      <span class="panel-badge" style="background:#0d3b56">💪 Esame Muscolare</span>
+      Valutazione manuale della forza secondo il metodo Kendall (scala 0–5). Posizione, fissazione, test e resistenza.
+    </div>
+    <div class="section-bar" style="background:color-mix(in srgb,#0d3b56 80%,#000)">Estensori e Flessori del Ginocchio</div><div class="table-scroll"><table class="tmusc">
+  <colgroup><col style="width:19%"><col style="width:18%"><col style="width:13%"><col style="width:28%"><col style="width:22%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#0d3b56 82%,#000)">
+    <th>Muscolo / Gruppo</th><th>Posizione Paz.</th><th>Fissazione</th><th>Test</th><th>Pressione / Resistenza</th>
+  </tr></thead>
+  <tbody><tr><td>Quadricipite femorale<span class="sub">Retto fem. · Vasto med. · Vasto lat. · Vasto interm.</span></td><td>Seduto, ginocchia fuori dal lettino, mani sul bordo</td><td>Peso del corpo. Esaminatore può tenere la coscia sul piano</td><td>Estensione del ginocchio <strong>senza rotazione della coscia</strong></td><td>Gamba sopra la caviglia → flessione</td></tr><tr><td>Semitendinoso e Semimembranoso</td><td>Prono</td><td>Esaminatore mantiene la coscia abbassata sul piano</td><td>Flessione del ginocchio 50–60° con <strong>rotazione mediale</strong> della gamba</td><td>Gamba prossimalmente alla caviglia → estensione del ginocchio</td></tr><tr><td>Bicipite femorale<span class="sub">Capo lungo + Capo breve</span></td><td>Prono</td><td>Esaminatore mantiene la coscia abbassata sul piano</td><td>Flessione del ginocchio 50–70° con leggera <strong>rotazione laterale</strong> della coscia e della gamba</td><td>Gamba prossimalmente alla caviglia → estensione del ginocchio</td></tr><tr><td>Popliteo</td><td>Seduto, ginocchio 90°, gamba in <strong>rotazione laterale</strong></td><td>Non necessaria</td><td>Rotazione mediale della tibia sul femore</td><td><strong>Nessuna resistenza</strong> — si valuta solo l'attivazione</td></tr><tr class="note-row"><td colspan="5">Semitend./Semimembr. = flessione + rot. mediale | Bicipite fem. = flessione + rot. laterale. | SLR (test lunghezza ischio-crurali): supino, gamba tesa sollevata, lombi aderenti. Range normale: 80°.</td></tr></tbody>
+</table></div>
+  </div>
+
+  <div class="tab-panel" id="ginocchio-artic">
+    <div class="panel-intro" style="background:#e0eff6;border-color:#0d3b56">
+      <span class="panel-badge" style="background:#0d3b56">📐 Esame Articolare</span>
+      Goniometria clinica, metodo SFTR. Perno, bracci del goniometro, end-feel e compensi.
+    </div>
+    <div class="rom-strip" style="background:color-mix(in srgb,#0d3b56 90%,#000)"><span class="rom-strip-label">ROM →&nbsp;</span><span class="rom-strip-item">S(anca°90) 0°–0–140°</span><span class="rom-strip-item">S(anca°0) 10°–0–120°</span><span class="rom-strip-item">R(S°90) 40°–0–30°</span></div><div class="table-scroll"><table class="tartic">
+  <colgroup><col style="width:20%"><col style="width:15%"><col style="width:22%"><col style="width:23%"><col style="width:20%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#0d3b56 82%,#000)">
+    <th>Posizione Paziente</th><th>Perno</th><th>Bracci del Goniometro</th><th>End-Feel</th><th>Compensi &amp; Note</th>
+  </tr></thead>
+  <tbody><tr class="mov-head" style="background:color-mix(in srgb,#0d3b56 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Estensione – Flessione</span><span class="mov-sub">Anca a 90° (supino) — flessione del ginocchio</span><span class="rom-chip">S(anca°90) 0°–0–140°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Supino, anca flessa a 90°. Questa posizione de-tende il retto femorale, consentendo la massima flessione</td><td>Condilo femorale <strong>laterale</strong></td><td><strong>Braccio fisso:</strong> asse long. femore (verso gran trocantere). <strong>Braccio mobile:</strong> asse long. gamba (verso malleolo lat.). ⚠ Lettura angolo supplementare</td><td><span class="ef ef-f">Est. FERMA</span>: apparato legamentoso (crociati, collaterali) e capsula posteriore.<br><span class="ef ef-m">Fless. MORBIDA</span>: contatto muscoli posteriori coscia/gamba. <span class="ef ef-f">FERMA</span>: tensione retto femorale ad anca estesa</td><td>Limitazioni in estensione → valori negativi (es. –30° = mancano 30° alla posizione 0).</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#0d3b56 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Estensione – Flessione</span><span class="mov-sub">Anca in posizione 0 (prono) — mette in tensione il retto femorale</span><span class="rom-chip">S(anca°0) 10°–0–120°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Prono, anca in posizione 0, gambe fuori dal piano d'appoggio. Il ROM di flessione è inferiore rispetto all'anca a 90°. La differenza tra i due ROM = indice della lunghezza del retto femorale</td><td>Condilo femorale <strong>laterale</strong></td><td><strong>Braccio fisso:</strong> asse long. femore. <strong>Braccio mobile:</strong> asse long. gamba. ⚠ Lettura angolo supplementare</td><td>Come sopra</td><td>Il confronto tra ROM con anca°0 (120°) e anca°90 (140°) fornisce informazioni sulla lunghezza del retto femorale.</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#0d3b56 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Rotazione Est.–Int.</span><span class="mov-sub">Solo possibile a ginocchio flesso</span><span class="rom-chip">R(S°90) 40°–0–30°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Seduto o prono. Da seduto: possibile posizionare il goniometro sotto al piede per controllare meglio la sottoastragalica</td><td>Seduto: asse long. gamba appena sopra la rotula. Prono: centro del calcagno</td><td><strong>Braccio fisso:</strong> piano sagittale. <strong>Braccio mobile:</strong> asse del piede. Per RE: togliere 5° all'angolo misurato; per RI: aggiungere 5° (posizione 0 = 5° di RE rispetto all'asse neutro della gamba)</td><td><span class="ef ef-f">RE FERMA</span>: legamenti collaterali.<br><span class="ef ef-f">RI FERMA</span>: legamenti crociati</td><td>Evitare movimenti associati della sottoastragalica che possono simulare la rotazione del ginocchio.</td>
+</tr></tbody>
+</table></div>
+  </div>
+
+  <!-- VIDEO SLOT -->
+
+  <div class="video-district" style="border-top:3px solid #0d3b56">
+    <div class="video-district-header" style="background:color-mix(in srgb,#0d3b56 92%,#000)">
+      <span>🎬</span> Video dimostrativi — Ginocchio
+    </div>
+    <div class="vid-zone" id="vz-v07" style="--dk:#0d3b56">
+      <div class="vid-side-bar" style="background:color-mix(in srgb,#0d3b56 40%,white)"></div>
+      <div class="vid-drop">
+        <input type="file" accept="video/*" tabindex="-1">
+        <div class="vid-icon" style="background:color-mix(in srgb,#0d3b56 15%,white)">🎬</div>
+        <div class="vid-label">
+          <span class="vid-label-main" style="color:#0d3b56">Aggiungi video dimostrativo per questo distretto</span>
+          <span class="vid-label-sub">Trascina qui un file video o clicca · MP4, MOV, AVI, WebM · incorporato permanentemente nel file</span>
+        </div>
+      </div>
+      <div class="vid-progress">
+        <div class="vid-icon" style="background:#deeaf6">⏳</div>
+        <div class="vid-progress-inner">
+          <div class="vid-progress-label">Incorporamento in corso…</div>
+          <div class="vid-progress-bar-wrap"><div class="vid-progress-bar" style="background:#0d3b56"></div></div>
+          <div class="vid-progress-sub"></div>
+        </div>
+      </div>
+      <div class="vid-loaded">
+        <div class="vid-player-wrap" style="border-color:color-mix(in srgb,#0d3b56 40%,white)">
+          <video preload="metadata"></video>
+        </div>
+        <div class="vid-info">
+          <span class="vid-filename"></span>
+          <span class="vid-filesize"></span>
+          <span class="vid-embedded-badge" style="background:color-mix(in srgb,#0d3b56 15%,white);color:#0d3b56">✓ Incorporato nel file</span>
+        </div>
+        <div class="vid-actions">
+          <button class="vid-btn vid-btn-play" data-action="play" style="border-color:color-mix(in srgb,#0d3b56 40%,white);color:#0d3b56">▶ Riproduci</button>
+          <button class="vid-btn vid-btn-del" data-action="del">🗑 Elimina video</button>
+        </div>
+      </div>
+      <div class="vid-confirm">
+        <div class="vid-confirm-icon">⚠️</div>
+        <div class="vid-confirm-body">
+          <div class="vid-confirm-title">Eliminare definitivamente questo video?</div>
+          <div class="vid-confirm-sub">Il video <strong><span class="vid-confirm-name"></span></strong> verrà rimosso. Dopo aver eliminato, <strong>salva il file</strong> per rendere la modifica permanente.</div>
+        </div>
+        <div class="vid-confirm-actions">
+          <button class="vid-btn vid-btn-cancel" data-action="cancel-del">← Annulla</button>
+          <button class="vid-btn vid-btn-confirm-del" data-action="confirm-del">Sì, elimina definitivamente</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ══════════════════ 08. PIEDE &AMP; CAVIGLIA ══════════════════ -->
+
+<div class="district" id="piede">
+  <div class="district-header" style="background:#4d2200">
+    <p class="district-num">Distretto 08</p>
+    <h2 class="district-title">Piede &amp; Caviglia</h2>
+    <p class="district-sub">Articolazione tibio-tarsica · Muscoli del piede · Goniometria della caviglia</p>
+  </div>
+
+  <div class="tabs-bar" style="background:color-mix(in srgb,#4d2200 92%,#000)">
+    <button class="tab-btn active" data-dist="piede" data-tab="pal">🦴 Palpazione Ossea</button>
+    <button class="tab-btn" data-dist="piede" data-tab="musc">💪 Esame Muscolare</button>
+    <button class="tab-btn" data-dist="piede" data-tab="artic">📐 Esame Articolare</button>
+  </div>
+
+  <div class="tab-panel active" id="piede-pal">
+    <div class="panel-intro" style="background:#f8ede4;border-color:#4d2200">
+      <span class="panel-badge" style="background:#4d2200">🦴 Palpazione Ossea</span>
+      Identificazione dei reperi ossei, tecnica palpatoria e note cliniche.
+    </div>
+    <div class="section-bar" style="background:color-mix(in srgb,#4d2200 80%,#000)">Faccia Mediale</div><div class="table-scroll"><table class="tpal">
+  <colgroup><col style="width:21%"><col style="width:27%"><col style="width:52%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#4d2200 82%,#000)">
+    <th>Struttura</th><th>Punto di repere / Come trovarlo</th><th>Tecnica pratica &amp; note cliniche</th>
+  </tr></thead>
+  <tbody><tr><td>Testa del I metatarso e I art. MTP</td><td>Estremità distale del I metatarso, lato mediale</td><td>Sede dell'alluce valgo (prominenza mediale della testa metatarsale) e della borsite mediale.</td></tr><tr><td>Tubercolo dello scafoide (navicolare)</td><td>Prominenza mediale del mediopiede, facilmente palpabile</td><td>La prominenza più sporgente del lato mediale. Il tibiale posteriore si inserisce qui. Dolore = tendinopatia tibiale posteriore, frattura da stress.</td></tr><tr><td>Testa dell'astragalo</td><td>Prossimalmente al navicolare, a livello del seno del tarso mediale</td><td>In <strong>pronazione emerge</strong> sul lato mediale, in <strong>supinazione scompare</strong>. Repere chiave per la mobilità sottoastragalica.</td></tr><tr><td>Malleolo mediale</td><td>Estremità distale della tibia, faccia mediale</td><td>Sede di inserzione del legamento deltoideo. Il bordo anteriore e posteriore sono palpabili.</td></tr><tr><td>Sustentaculum tali</td><td>Plantarmente all'apice del malleolo mediale (~1 cm)</td><td>Appendice del calcagno che sostiene la testa dell'astragalo. Su di esso scorre il tendine del flessore lungo dell'alluce.</td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#4d2200 80%,#000)">Faccia Laterale</div><div class="table-scroll"><table class="tpal">
+  <colgroup><col style="width:21%"><col style="width:27%"><col style="width:52%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#4d2200 82%,#000)">
+    <th>Struttura</th><th>Punto di repere / Come trovarlo</th><th>Tecnica pratica &amp; note cliniche</th>
+  </tr></thead>
+  <tbody><tr><td>Processo stiloideo del V metatarso</td><td>Prominenza ossea laterale del mediopiede</td><td>Facilmente palpabile come la più grande prominenza laterale. Inserzione del peroneo breve. Sede frequente di frattura da avulsione nelle distorsioni (frattura "da strappo" del peroneo breve).</td></tr><tr><td>Rima articolare calcagno-cuboide</td><td>Prossimalmente al V metatarso; direzione dorso-laterale → medio-plantare</td><td>Trovata la tuberosità del V metatarso, spostarsi prossimalmente → si incontra la rima articolare del calcagno-cuboide. La direzione è obliqua.</td></tr><tr><td>Calcagno</td><td>Posteriore, retropiede</td><td>La tuberosità calcaneare è sede dell'inserzione del tendine d'Achille. Il tubercolo mediale è sul lato mediale della faccia plantare (sede del dolore plantare, fascite plantare).</td></tr><tr><td>Tubercolo peroneo del calcagno</td><td>Distalmente al malleolo laterale, sul calcagno</td><td>Separa il tendine del peroneo breve (anteriore al tubercolo) da quello del peroneo lungo (posteriore).</td></tr><tr><td>Malleolo laterale</td><td>Estremità distale del perone, faccia laterale</td><td>Si estende <strong>più distalmente</strong> del malleolo mediale (asimmetria fisiologica). Sede del legamento collaterale laterale (3 fasci: peroneo-astragalico ant., peroneo-calcaneare, peroneo-astragalico post.).</td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#4d2200 80%,#000)">Seno del Tarso, Troclea Astragalica & Sindesmosi</div><div class="table-scroll"><table class="tpal">
+  <colgroup><col style="width:21%"><col style="width:27%"><col style="width:52%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#4d2200 82%,#000)">
+    <th>Struttura</th><th>Punto di repere / Come trovarlo</th><th>Tecnica pratica &amp; note cliniche</th>
+  </tr></thead>
+  <tbody><tr><td>Seno del tarso</td><td>Anteriormente e distalmente al malleolo laterale</td><td>Depressione nelle parti molli. Coperta dal muscolo estensore breve delle dita e dal grasso. Dolente nel <em>sinus tarsi syndrome</em> (instabilità cronica sub-astragalica).</td></tr><tr><td>Troclea dell'astragalo</td><td>Porzione superiore dell'astragalo, tra i malleoli</td><td>La <strong>flessione plantare</strong> espone maggiormente la troclea. Palpare tra i due malleoli.</td></tr><tr><td>Art. tibio-peroneale inferiore (sindesmosi)</td><td>Subito prossimale all'astragalo, tra tibia e perone</td><td>Mettere gli indici sui malleoli → la linea che li unisce orienta la direzione articolare. Lesione grave (diastasi) può richiedere intervento chirurgico.</td></tr><tr class="note-row"><td colspan="3">Distorsione inversa della caviglia: lede il legamento peroneo-astragalico anteriore per primo, poi il peroneo-calcaneare. La tumefazione/dolorabilità anteriore al malleolo laterale è il segno più precoce. | Malleolo laterale più distale del mediale = variante anatomica normale.</td></tr></tbody>
+</table></div>
+  </div>
+
+  <div class="tab-panel" id="piede-musc">
+    <div class="panel-intro" style="background:#f8ede4;border-color:#4d2200">
+      <span class="panel-badge" style="background:#4d2200">💪 Esame Muscolare</span>
+      Valutazione manuale della forza secondo il metodo Kendall (scala 0–5). Posizione, fissazione, test e resistenza.
+    </div>
+    <div class="section-bar" style="background:color-mix(in srgb,#4d2200 80%,#000)">Muscoli della Caviglia</div><div class="table-scroll"><table class="tmusc">
+  <colgroup><col style="width:19%"><col style="width:18%"><col style="width:13%"><col style="width:28%"><col style="width:22%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#4d2200 82%,#000)">
+    <th>Muscolo / Gruppo</th><th>Posizione Paz.</th><th>Fissazione</th><th>Test</th><th>Pressione / Resistenza</th>
+  </tr></thead>
+  <tbody><tr><td>Tibiale anteriore</td><td>Supino o seduto</td><td>Gamba sostenuta sopra la caviglia</td><td>Dorsiflessione + <strong>inversione del piede</strong> senza estensione dell'alluce</td><td>Lato mediale e dorsale del piede → fl.plant. + eversione</td></tr><tr><td>Tibiale posteriore</td><td>Supino, arto in <strong>rotazione laterale</strong></td><td>Gamba sostenuta sopra la caviglia</td><td>Inversione del piede con <strong>flessione plantare</strong></td><td>Lato mediale e plantare del piede → dorsifl. + eversione</td></tr><tr><td>Peroneo lungo + Breve</td><td>Supino con arto ruotato medialmente, o sul fianco</td><td>Arto sostenuto sopra la caviglia</td><td>Eversione del piede con <strong>flessione plantare</strong></td><td>Margine laterale + pianta del piede → inversione + dorsifl.</td></tr><tr><td>Peroneo terzo<span class="sub">Peroneo anteriore</span></td><td>Supino o seduto</td><td>Gamba sostenuta sopra la caviglia</td><td>Dorsiflessione con <strong>eversione</strong> del piede</td><td>Lato laterale e dorsale del piede → fl.plant. + inversione</td></tr><tr><td>Flessori plantari (test di gruppo)<span class="sub">Gastrocnemio + Soleo</span></td><td>Prono, <strong>ginocchio esteso</strong>, piede oltre il lettino</td><td>Peso della gamba sufficiente</td><td>Flessione plantare: enfasi sulla <strong>trazione del tallone verso l'alto</strong></td><td>Avampiede + calcagno (doppia pressione)</td></tr><tr><td>Soleo (test diff.)<span class="sub">Isola il soleo</span></td><td>Prono, <strong>ginocchio flesso ≥90°</strong> (accorcia il gastrocnemio)</td><td>Gamba sostenuta vicino alla caviglia</td><td>Flessione plantare <strong>senza inversione né eversione</strong></td><td>Calcagno → dorsiflessione</td></tr><tr><td>Flessori plantari (test funzionale)</td><td>Stazione eretta, un arto</td><td>—</td><td>Sollevarsi sulla <strong>punta del piede</strong>, spingendo verticalmente il peso corporeo</td><td>Peso del corpo. Normale: <strong>20–25 ripetizioni</strong> su un piede senza affaticamento precoce</td></tr></tbody>
+</table></div><div class="section-bar" style="background:color-mix(in srgb,#4d2200 80%,#000)">Muscoli delle Dita del Piede</div><div class="table-scroll"><table class="tmusc">
+  <colgroup><col style="width:19%"><col style="width:18%"><col style="width:13%"><col style="width:28%"><col style="width:22%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#4d2200 82%,#000)">
+    <th>Muscolo / Gruppo</th><th>Posizione Paz.</th><th>Fissazione</th><th>Test</th><th>Pressione / Resistenza</th>
+  </tr></thead>
+  <tbody><tr><td>Est. breve e lungo delle dita</td><td>Supino o seduto</td><td>Piede in lieve flessione plantare</td><td>Estensione di tutte le articolazioni <strong>2°–5° dito</strong></td><td>Superficie dorsale delle dita → flessione</td></tr><tr><td>Flessore breve delle dita</td><td>Supino o seduto</td><td>Falangi prossimali fissate; piede e caviglia neutri</td><td>Flessione delle <strong>IFP</strong> 2°–5° dito</td><td>Superficie plantare falange media → estensione</td></tr><tr><td>Flessore lungo delle dita</td><td>Supino o seduto</td><td>Metatarsi fissati; piede e caviglia neutri</td><td>Flessione delle <strong>IFD</strong> 2°–5° dito</td><td>Superficie plantare falange distale → estensione</td></tr><tr class="note-row"><td colspan="5">Gastrocnemio vs Soleo: ginocchio esteso = entrambi attivi; ginocchio flesso ≥90° = accorcia il gastrocnemio (biarticolare) e isola il soleo (monoarticolare). | Schema di isolamento: Tibiale ant. = dorsifl. + INversione | Tibiale post. = fl.plant. + INversione | Peronei = fl.plant. + EVersione | Peroneo terzo = dorsifl. + EVersione.</td></tr></tbody>
+</table></div>
+  </div>
+
+  <div class="tab-panel" id="piede-artic">
+    <div class="panel-intro" style="background:#f8ede4;border-color:#4d2200">
+      <span class="panel-badge" style="background:#4d2200">📐 Esame Articolare</span>
+      Goniometria clinica, metodo SFTR. Perno, bracci del goniometro, end-feel e compensi.
+    </div>
+    <div class="rom-strip" style="background:color-mix(in srgb,#4d2200 90%,#000)"><span class="rom-strip-label">ROM →&nbsp;</span><span class="rom-strip-item">S(gin°90) 40°–0–30°</span><span class="rom-strip-item">S(gin°0) 40°–0–20°</span><span class="rom-strip-item">F 25°–0–45°</span></div><div class="table-scroll"><table class="tartic">
+  <colgroup><col style="width:20%"><col style="width:15%"><col style="width:22%"><col style="width:23%"><col style="width:20%"></colgroup>
+  <thead><tr style="background:color-mix(in srgb,#4d2200 82%,#000)">
+    <th>Posizione Paziente</th><th>Perno</th><th>Bracci del Goniometro</th><th>End-Feel</th><th>Compensi &amp; Note</th>
+  </tr></thead>
+  <tbody><tr class="mov-head" style="background:color-mix(in srgb,#4d2200 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Fless. Plantare – Fless. Dorsale</span><span class="mov-sub">Ginocchio flesso a 90° — entrambi i capi del tricipite surale detesi</span><span class="rom-chip">S(gin°90) 40°–0–30°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Prono o seduto, ginocchio flesso a 90°. Con ginocchio flesso il gastrocnemio è deteso: il ROM di fl. dorsale è maggiore e riflette la sola mobilità tibio-tarsica</td><td>Malleolo <strong>laterale</strong></td><td><strong>Braccio fisso:</strong> asse long. della gamba. <strong>Braccio mobile:</strong> parallelo alla base del V metatarso. Lettura: gradi eccedenti ai 90° per fl. plant.; gradi mancanti ai 90° per fl. dors.</td><td><span class="ef ef-f">Fl. plant. FERMA</span>: muscoli flessori, leg. collaterali, fasci ant. capsula. <span class="ef ef-r">RIGIDA</span>: contatto astragalo–tibia.<br><span class="ef ef-f">Fl. dors. FERMA</span>: tricipite surale, leg. collaterali, fasci post. capsula. <span class="ef ef-r">RIGIDA</span>: contatto astragalo–tibia</td><td>Deviazioni del retropiede in valgismo/varismo. Non associare movimenti di inversione-eversione.</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#4d2200 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Fless. Plantare – Fless. Dorsale</span><span class="mov-sub">Ginocchio esteso — mette in tensione il gastrocnemio</span><span class="rom-chip">S(gin°0) 40°–0–20°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Prono o seduto, <strong>ginocchio esteso</strong>. La riduzione della fl. dorsale (20° vs 30°) quantifica il contributo del gastrocnemio</td><td>Malleolo laterale</td><td>Come sopra</td><td>Come sopra. La riduzione di fl. dorsale con ginocchio esteso = contributo del gastrocnemio (biarticolare).</td><td>Differenza fl. dorsale gin°90 (30°) – gin°0 (20°) = ~10° attribuibili al gastrocnemio. Se differenza maggiore → sospetta retrazione.</td>
+</tr><tr class="mov-head" style="background:color-mix(in srgb,#4d2200 92%,#000);color:#fff">
+  <td colspan="5"><span class="mov-name">Eversione – Inversione</span><span class="mov-sub">Movimento combinato: pronaz.+abd.+fl.dors. / supinaz.+add.+fl.plant.</span><span class="rom-chip">F 25°–0–45°</span></td>
+</tr>
+<tr class="mov-detail">
+  <td>Supino. Piano rigido verticale appoggiato sotto la pianta del piede; tracciare la proiezione in posizione 0 e a movimento compiuto</td><td>Lettura angolo tra le due proiezioni sul foglio</td><td>Proiezione in posizione 0 vs proiezione a movimento compiuto. ⚠ Non forzare fl. dorsale o plantare durante il movimento</td><td><span class="ef ef-f">Eversione FERMA</span>: tensione capsulo-legamentosa (leg. deltoideo).<br><span class="ef ef-f">Inversione FERMA</span>: tensione capsulo-legamentosa (leg. peroneo-astragalico anteriore)</td><td>Non forzare fl. dorsale/plantare durante il movimento. La misurazione riguarda la componente di eversione-inversione pura.</td>
+</tr></tbody>
+</table></div>
+  </div>
+
+  <!-- VIDEO SLOT -->
+
+  <div class="video-district" style="border-top:3px solid #4d2200">
+    <div class="video-district-header" style="background:color-mix(in srgb,#4d2200 92%,#000)">
+      <span>🎬</span> Video dimostrativi — Piede &amp; Caviglia
+    </div>
+    <div class="vid-zone" id="vz-v08" style="--dk:#4d2200">
+      <div class="vid-side-bar" style="background:color-mix(in srgb,#4d2200 40%,white)"></div>
+      <div class="vid-drop">
+        <input type="file" accept="video/*" tabindex="-1">
+        <div class="vid-icon" style="background:color-mix(in srgb,#4d2200 15%,white)">🎬</div>
+        <div class="vid-label">
+          <span class="vid-label-main" style="color:#4d2200">Aggiungi video dimostrativo per questo distretto</span>
+          <span class="vid-label-sub">Trascina qui un file video o clicca · MP4, MOV, AVI, WebM · incorporato permanentemente nel file</span>
+        </div>
+      </div>
+      <div class="vid-progress">
+        <div class="vid-icon" style="background:#deeaf6">⏳</div>
+        <div class="vid-progress-inner">
+          <div class="vid-progress-label">Incorporamento in corso…</div>
+          <div class="vid-progress-bar-wrap"><div class="vid-progress-bar" style="background:#4d2200"></div></div>
+          <div class="vid-progress-sub"></div>
+        </div>
+      </div>
+      <div class="vid-loaded">
+        <div class="vid-player-wrap" style="border-color:color-mix(in srgb,#4d2200 40%,white)">
+          <video preload="metadata"></video>
+        </div>
+        <div class="vid-info">
+          <span class="vid-filename"></span>
+          <span class="vid-filesize"></span>
+          <span class="vid-embedded-badge" style="background:color-mix(in srgb,#4d2200 15%,white);color:#4d2200">✓ Incorporato nel file</span>
+        </div>
+        <div class="vid-actions">
+          <button class="vid-btn vid-btn-play" data-action="play" style="border-color:color-mix(in srgb,#4d2200 40%,white);color:#4d2200">▶ Riproduci</button>
+          <button class="vid-btn vid-btn-del" data-action="del">🗑 Elimina video</button>
+        </div>
+      </div>
+      <div class="vid-confirm">
+        <div class="vid-confirm-icon">⚠️</div>
+        <div class="vid-confirm-body">
+          <div class="vid-confirm-title">Eliminare definitivamente questo video?</div>
+          <div class="vid-confirm-sub">Il video <strong><span class="vid-confirm-name"></span></strong> verrà rimosso. Dopo aver eliminato, <strong>salva il file</strong> per rendere la modifica permanente.</div>
+        </div>
+        <div class="vid-confirm-actions">
+          <button class="vid-btn vid-btn-cancel" data-action="cancel-del">← Annulla</button>
+          <button class="vid-btn vid-btn-confirm-del" data-action="confirm-del">Sì, elimina definitivamente</button>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<footer>
+  Appunti Unificati di Fisioterapia — Palpazione · Esame Muscolare · Esame Articolare &nbsp;·&nbsp;
+  Organizzati per Distretto &nbsp;·&nbsp; Docente: Prebianca Eugenio &nbsp;·&nbsp; Corso di Fisioterapia
+</footer>
+
+<script>
+/* ════════════════════════════════════════════════════════════════
+   TAB SYSTEM
+════════════════════════════════════════════════════════════════ */
+document.addEventListener('DOMContentLoaded', function () {
+
+  // Init tabs
+  document.querySelectorAll('.tab-btn').forEach(function (btn) {
+    btn.addEventListener('click', function () {
+      var dist = btn.dataset.dist;
+      var tab  = btn.dataset.tab;
+      // deactivate all buttons in this district
+      document.querySelectorAll('.tab-btn[data-dist="' + dist + '"]').forEach(function (b) {
+        b.classList.remove('active');
+      });
+      // hide all panels in this district
+      document.querySelectorAll('#' + dist + '-pal, #' + dist + '-musc, #' + dist + '-artic').forEach(function (p) {
+        p.classList.remove('active');
+      });
+      // activate selected
+      btn.classList.add('active');
+      var panel = document.getElementById(dist + '-' + tab);
+      if (panel) panel.classList.add('active');
+    });
+  });
+
+/* ════════════════════════════════════════════════════════════════
+   VIDEO ENGINE — Base64 permanent embedding
+════════════════════════════════════════════════════════════════ */
+  var embeddedCount = 0;
+
+  function updateSaveBar() {
+    var c = document.querySelector('.save-count');
+    if (!c) return;
+    if (embeddedCount > 0) {
+      c.textContent = embeddedCount + (embeddedCount === 1 ? ' video' : ' video');
+      c.classList.add('vis');
+    } else {
+      c.classList.remove('vis');
+    }
+  }
+
+  function fmtSize(b) {
+    if (b < 1024 * 1024) return (b / 1024).toFixed(1) + ' KB';
+    return (b / 1024 / 1024).toFixed(1) + ' MB';
+  }
+
+  function encodeVideo(vidId, file) {
+    var zone     = document.getElementById('vz-' + vidId);
+    var drop     = zone.querySelector('.vid-drop');
+    var progress = zone.querySelector('.vid-progress');
+    var label    = zone.querySelector('.vid-progress-label');
+    var bar      = zone.querySelector('.vid-progress-bar');
+    var sub      = zone.querySelector('.vid-progress-sub');
+
+    drop.style.display = 'none';
+    progress.classList.add('active');
+    label.textContent  = 'Incorporamento in corso…';
+    sub.textContent    = file.name + ' · ' + fmtSize(file.size);
+    bar.style.width    = '15%';
+
+    var fake = 15;
+    var ticker = setInterval(function () {
+      fake = Math.min(fake + Math.random() * 12, 88);
+      bar.style.width = fake + '%';
+    }, 200);
+
+    var reader = new FileReader();
+    reader.onload = function (e) {
+      clearInterval(ticker);
+      bar.style.width = '100%';
+      setTimeout(function () {
+        progress.classList.remove('active');
+        var dataUrl = e.target.result;
+        var video   = zone.querySelector('video');
+        var fname   = zone.querySelector('.vid-filename');
+        var fsize   = zone.querySelector('.vid-filesize');
+        var loaded  = zone.querySelector('.vid-loaded');
+        var cname   = zone.querySelector('.vid-confirm-name');
+        video.src = dataUrl;
+        fname.textContent = file.name;
+        fsize.textContent = fmtSize(file.size);
+        if (cname) cname.textContent = '"' + file.name + '"';
+        loaded.classList.add('active');
+        embeddedCount++;
+        updateSaveBar();
+      }, 300);
+    };
+    reader.onerror = function () {
+      clearInterval(ticker);
+      progress.classList.remove('active');
+      drop.style.display = '';
+      alert('Errore durante la lettura del file. Riprova.');
+    };
+    reader.readAsDataURL(file);
+  }
+
+  function togglePlay(vidId) {
+    var video = document.getElementById('vz-' + vidId).querySelector('video');
+    var btn   = document.getElementById('vz-' + vidId).querySelector('.vid-btn-play');
+    if (video.paused) { video.play(); if (btn) btn.textContent = '⏸ Pausa'; }
+    else              { video.pause(); if (btn) btn.textContent = '▶ Riproduci'; }
+  }
+
+  function showDeleteConfirm(vidId) {
+    var zone    = document.getElementById('vz-' + vidId);
+    var video   = zone.querySelector('video');
+    var btn     = zone.querySelector('.vid-btn-play');
+    var loaded  = zone.querySelector('.vid-loaded');
+    var confirm = zone.querySelector('.vid-confirm');
+    if (!video.paused) { video.pause(); if (btn) btn.textContent = '▶ Riproduci'; }
+    loaded.classList.remove('active');
+    confirm.classList.add('active');
+  }
+
+  function cancelDelete(vidId) {
+    var zone    = document.getElementById('vz-' + vidId);
+    var loaded  = zone.querySelector('.vid-loaded');
+    var confirm = zone.querySelector('.vid-confirm');
+    confirm.classList.remove('active');
+    loaded.classList.add('active');
+  }
+
+  function confirmDelete(vidId) {
+    var zone    = document.getElementById('vz-' + vidId);
+    var drop    = zone.querySelector('.vid-drop');
+    var loaded  = zone.querySelector('.vid-loaded');
+    var confirm = zone.querySelector('.vid-confirm');
+    var video   = zone.querySelector('video');
+    var inp     = drop.querySelector('input[type="file"]');
+    confirm.classList.remove('active');
+    loaded.classList.remove('active');
+    video.pause(); video.src = ''; video.load();
+    if (inp) inp.value = '';
+    drop.style.display = '';
+    embeddedCount = Math.max(0, embeddedCount - 1);
+    updateSaveBar();
+  }
+
+  // Init each slot
+  document.querySelectorAll('.vid-zone').forEach(function (zone) {
+    var vidId = zone.id.replace('vz-', '');
+    var drop  = zone.querySelector('.vid-drop');
+    var inp   = drop.querySelector('input[type="file"]');
+
+    inp.addEventListener('change', function (e) {
+      if (e.target.files[0]) encodeVideo(vidId, e.target.files[0]);
+    });
+    drop.addEventListener('dragenter', function (e) { e.preventDefault(); drop.classList.add('drag-over'); });
+    drop.addEventListener('dragover',  function (e) { e.preventDefault(); drop.classList.add('drag-over'); });
+    drop.addEventListener('dragleave', function ()  { drop.classList.remove('drag-over'); });
+    drop.addEventListener('drop', function (e) {
+      e.preventDefault();
+      drop.classList.remove('drag-over');
+      var file = e.dataTransfer.files[0];
+      if (file && file.type.startsWith('video/')) encodeVideo(vidId, file);
+    });
+
+    zone.addEventListener('click', function (e) {
+      var btn = e.target.closest('[data-action]');
+      if (!btn) return;
+      var a = btn.dataset.action;
+      if (a === 'play')        togglePlay(vidId);
+      if (a === 'del')         showDeleteConfirm(vidId);
+      if (a === 'cancel-del')  cancelDelete(vidId);
+      if (a === 'confirm-del') confirmDelete(vidId);
+    });
+
+    var video = zone.querySelector('video');
+    if (video) {
+      video.addEventListener('ended', function () {
+        var b = zone.querySelector('.vid-btn-play');
+        if (b) b.textContent = '▶ Riproduci';
+      });
+    }
+  });
+
+  // Save file
+  var saveBtn = document.querySelector('.save-btn');
+  if (saveBtn) saveBtn.addEventListener('click', function () {
+    var clone   = document.documentElement.cloneNode(true);
+    clone.querySelectorAll('input[type="file"]').forEach(function (el) { el.remove(); });
+    clone.querySelectorAll('.vid-confirm').forEach(function (el) { el.classList.remove('active'); });
+    var content = '<!DOCTYPE html>\n' + new XMLSerializer().serializeToString(clone);
+    content = content.replace(/ xmlns="http:\/\/www\.w3\.org\/1999\/xhtml"/g, '');
+    var blob = new Blob([content], { type: 'text/html;charset=utf-8' });
+    var url  = URL.createObjectURL(blob);
+    var a    = document.createElement('a');
+    a.href = url; a.download = 'Fisioterapia_Appunti_Unificati.html';
+    document.body.appendChild(a); a.click(); document.body.removeChild(a);
+    setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+  });
+
+});
+</script>
+
+</body>
+</html>
